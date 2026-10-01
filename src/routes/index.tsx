@@ -184,7 +184,7 @@ function Guestbook() {
   const [author, setAuthor] = useState(""); const [content, setContent] = useState(""); const [submitting, setSubmitting] = useState(false);
   useEffect(() => {
     void supabase.from("guestbook_messages").select("*").order("created_at", { ascending: false }).limit(30).then(({ data }) => { if (data) setMessages(data); });
-    const channel = supabase.channel("guestbook-messages").on("postgres_changes", { event: "INSERT", schema: "public", table: "guestbook_messages" }, payload => setMessages(current => [payload.new as GuestbookMessage, ...current.filter(item => item.id !== payload.new.id)].slice(0, 30))).subscribe();
+    const channel = supabase.channel("guestbook-messages").on("postgres_changes", { event: "INSERT", schema: "public", table: "guestbook_messages" }, payload => setMessages(current => [payload.new as GuestbookMessage, ...current.filter(item => item.id !== payload.new["id"])].slice(0, 30))).subscribe();
     return () => { void supabase.removeChannel(channel); };
   }, []);
   const submit = async (event: FormEvent) => {
