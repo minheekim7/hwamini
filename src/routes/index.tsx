@@ -83,35 +83,35 @@ function ImageSlot({ src, label, className = "aspect-[4/5]" }: { src: string; la
 
 function VenueMap() {
   return (
-    <svg viewBox="0 0 720 450" role="img" aria-labelledby="venue-map-title venue-map-description" className="h-auto w-full overflow-visible text-foreground">
+    <svg viewBox="0 0 720 450" role="img" aria-labelledby="venue-map-title venue-map-description" className="h-auto w-full text-foreground">
       <title id="venue-map-title">서면 헤리움 약도</title>
       <desc id="venue-map-description">전포역과 범내골역에서 서면 헤리움까지 찾아오는 길</desc>
-      <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
-        <path d="M36 78H430L500 151L654 68" />
-        <path d="M36 218H438L486 245L662 245" />
-        <path d="M36 348H660" />
-        <path d="M75 48V348M185 48V348M295 48V348M405 48V348" />
-        <path d="M430 28L500 151L486 245L486 348" />
-        <path d="M438 78L570 210L662 348" />
+      <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5">
+        <path d="M28 86H346L422 137L672 58" />
+        <path d="M28 330H672" />
+        <path d="M62 52V330M174 52V330M286 52V330" />
+        <path d="M346 86L472 170L672 330" />
+        <path d="M422 42L453 96L472 170L505 330" />
+        <path d="M346 164H454M346 248H492" />
       </g>
       <g fill="var(--color-background)" stroke="var(--color-primary)" strokeWidth="2">
-        <circle cx="405" cy="78" r="35" />
-        <circle cx="660" cy="348" r="36" />
-        <path d="M298 192h144v102H298z" />
+        <circle cx="346" cy="86" r="34" />
+        <circle cx="646" cy="330" r="34" />
+        <path d="M288 185h142v94H288z" />
       </g>
       <g fill="currentColor" fontFamily="var(--font-sans)" fontSize="13" textAnchor="middle">
-        <text x="405" y="73">2호선</text><text x="405" y="91">전포역</text>
-        <text x="355" y="111">3번 출구</text><text x="459" y="111">1번 출구</text>
-        <text x="130" y="178">경남공고</text><text x="548" y="188">지오플레이스</text>
-        <text x="130" y="268">쥬디스 태화 신관</text><text x="355" y="330">교보생명 · 버스</text>
-        <text x="91" y="378">서면로터리</text><text x="429" y="378">S-OIL 주유소</text>
-        <text x="660" y="343">1호선</text><text x="660" y="361">범내골역</text>
-        <text x="610" y="321">8번 출구</text><text x="521" y="58">황령터널</text>
+        <text x="346" y="82">2호선</text><text x="346" y="100">전포역</text>
+        <text x="303" y="130">3번 출구</text><text x="397" y="130">1번 출구</text>
+        <text x="118" y="153">경남공고</text><text x="559" y="157">지오플레이스</text>
+        <text x="118" y="253">쥬디스 태화 신관</text><text x="394" y="320">교보생명 · 버스</text>
+        <text x="86" y="365">서면로터리</text><text x="477" y="365">S-OIL 주유소</text>
+        <text x="646" y="326">1호선</text><text x="646" y="344">범내골역</text>
+        <text x="590" y="311">8번 출구</text><text x="565" y="58">황령터널</text>
       </g>
       <g fill="var(--color-primary)" fontFamily="var(--font-sans)" textAnchor="middle">
-        <text x="370" y="224" fontSize="14">더샵 센트럴스타 E동 2층</text>
-        <text x="370" y="251" fontSize="22" fontWeight="600">헤리움웨딩홀</text>
-        <path d="M350 294l8 12h-16zM397 294l8 12h-16z" />
+        <text x="359" y="215" fontSize="13">더샵 센트럴스타 E동 2층</text>
+        <text x="359" y="246" fontSize="22" fontWeight="600">헤리움웨딩홀</text>
+        <path d="M322 280l7 11h-14zM394 280l7 11h-14z" />
       </g>
     </svg>
   );
@@ -127,7 +127,7 @@ function Hero() {
         <div className="absolute left-1/2 top-1/2 flex w-full -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center">
           <p className="mb-3 text-[28px] leading-none text-primary">Jeong ganghwa</p>
           <div className="relative aspect-[813/603] w-[236px]">
-            <div className="absolute inset-x-[1.4%] bottom-[7%] top-[7%] overflow-hidden bg-card">
+            <div className="film-aperture absolute inset-x-[1.4%] bottom-[7%] top-[7%] overflow-hidden bg-card">
               <ImageSlot src={IMAGE_SLOTS.hero} label="대표 사진" className="film-photo-reveal h-full" />
             </div>
             <img src="/film-frame.png?v=2" alt="" className="film-frame-play pointer-events-none absolute inset-0 z-10 h-full w-full object-fill" />
@@ -171,9 +171,10 @@ function InvitationText() {
       </Button>
       <img src="/asterisk.png?v=2" alt="" className="mx-auto h-8 w-8 object-contain" />
       <div className="mt-7 text-sm"><p><span className="text-muted-foreground">김아빠 · 최엄마의 장남</span> 정강화</p><p className="mt-2"><span className="text-muted-foreground">김대중 · 김정화의 장녀</span> 김민희</p></div>
-      <div className="mx-auto mt-12 max-w-xs space-y-2 break-keep text-[14px] leading-7 text-foreground/85">
-        <p className="pt-3">힘든 날에도 서로의 손을 놓지 않고<br />함께 걸어온 길이 저희의 답이었습니다.</p>
-        <p className="pt-3">이 행복한 시작의 자리에<br />소중한 분들을 정중히 초대합니다.</p>
+      <div className="mx-auto mt-12 max-w-xs break-keep text-[14px] leading-7 text-foreground/85">
+        <p className="pt-3">함께 숨 쉬는 매 순간이 삶의 이유가 되고,<br />서로를 꼭 안아줄 때 가장 깊은 평화를 느낍니다.</p>
+        <p className="pt-7">서로에게 가장 완벽한 안식처가 되어줄 두 사람이<br />평생을 함께 걸어가고자 합니다.</p>
+        <p className="pt-7">이 행복한 시작의 자리에<br />소중한 분들을 정중히 초대합니다.</p>
         <p className="pt-12 text-primary">정강화 · 김민희 드림</p>
       </div>
     </section>
@@ -214,9 +215,9 @@ function Location() {
     {MAP_EMBED_URL ? <div className="aspect-[16/10] w-full overflow-hidden border border-primary/20"><iframe src={MAP_EMBED_URL} title="예식장 약도" loading="lazy" allowFullScreen className="h-full w-full touch-pan-x touch-pan-y" style={{ border: 0 }} /></div> : <VenueMap />}
     <div className="mt-5"><p className="font-medium">서면 헤리움</p><p className="mt-1 text-xs leading-5 text-muted-foreground">부산 부산진구 중앙대로666번길 50</p></div>
     <div className="mt-5 grid grid-cols-2 gap-2"><Button type="button" onClick={() => window.open(KAKAO_MAP_URL, "_blank", "noopener,noreferrer")}><MapPin />카카오 길찾기</Button><Button type="button" onClick={() => window.open(NAVER_MAP_URL, "_blank", "noopener,noreferrer")}><MapPin />네이버 길찾기</Button></div>
-    <div className="mt-6 space-y-4 border-t border-border pt-5 text-xs leading-5">
-      <p><span className="mr-3 font-mono text-primary">PARKING</span>건물 내 지하주차장 이용 / 하객 3시간 가능</p>
-      <div className="grid grid-cols-[4.5rem_1fr] gap-3"><span className="font-mono text-primary">SUBWAY</span><div><p>1호선 범내골역 8번 출구에서 도보 5분</p><p className="mt-1">2호선 전문역 1·3번 출구에서 도보 7분</p></div></div>
+    <div className="mt-6 space-y-2 border-t border-border pt-5 text-xs leading-5">
+      <div className="grid grid-cols-[4.5rem_1fr] gap-3"><span className="font-mono text-primary">PARKING</span><p>건물 내 지하주차장 이용 / 하객 3시간 가능</p></div>
+      <div className="grid grid-cols-[4.5rem_1fr] gap-3"><span className="font-mono text-primary">SUBWAY</span><div><p>1호선 범내골역 8번 출구에서 도보 5분</p><p>2호선 전포역 1·3번 출구에서 도보 7분</p></div></div>
     </div>
   </section>;
 }
