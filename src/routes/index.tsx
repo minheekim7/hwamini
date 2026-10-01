@@ -16,6 +16,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
 import { cn } from "@/lib/utils";
+import { getRequestOrigin } from "@/lib/origin.functions";
+import ogImage from "@/assets/og-image.jpg.asset.json";
 import heroPhoto from "@/assets/wedding/hero-jeong-minhee.jpeg.asset.json";
 import galleryPhoto01 from "@/assets/wedding/gallery-01.jpeg.asset.json";
 import galleryPhoto02 from "@/assets/wedding/gallery-02.jpeg.asset.json";
@@ -56,12 +58,12 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "강화🤍민희 Happy wedding day" },
       { property: "og:description", content: "2027년 2월 21일 헤리움 웨딩홀" },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: `${loaderData.origin}${ogImage.url}` },
-      { property: "og:url", content: `${loaderData.origin}/` },
+      { property: "og:image", content: `${loaderData?.origin ?? ""}${ogImage.url}` },
+      { property: "og:url", content: `${loaderData?.origin ?? ""}/` },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "강화🤍민희 Happy wedding day" },
       { name: "twitter:description", content: "2027년 2월 21일 헤리움 웨딩홀" },
-      { name: "twitter:image", content: `${loaderData.origin}${ogImage.url}` },
+      { name: "twitter:image", content: `${loaderData?.origin ?? ""}${ogImage.url}` },
     ],
   }),
   component: Invitation,
