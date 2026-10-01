@@ -16,3 +16,6 @@
 - [x] Replace the background music with the uploaded track.
 - [x] Add a film-loading reveal to the first photo.
 - [x] Verify the map, music, and film reveal on mobile.
+- [x] Redraw the venue map to follow the supplied reference more closely.
+- [x] Match the subway spacing to parking and correct Jeonpo Station.
+- [x] Replace the invitation wording and strengthen the opening film effect.
