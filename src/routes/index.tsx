@@ -25,6 +25,7 @@ import galleryPhoto05 from "@/assets/wedding/gallery-05.jpeg.asset.json";
 import galleryPhoto06 from "@/assets/wedding/gallery-06.jpeg.asset.json";
 import galleryPhoto07 from "@/assets/wedding/gallery-07.jpeg.asset.json";
 import galleryPhoto08 from "@/assets/wedding/gallery-08.jpeg.asset.json";
+import heriumMap from "@/assets/herium-map.png";
 
 const WEDDING_DATE = new Date("2027-02-21T14:00:00+09:00");
 const WEDDING_TIME_LABEL = "2:00 PM";
@@ -40,11 +41,12 @@ const IMAGE_SLOTS = {
     galleryPhoto07.url,
     galleryPhoto08.url,
   ],
-  map: "",
+  map: heriumMap,
 };
 const PHOTOS_READY = true;
 const MAP_EMBED_URL = "";
 const KAKAO_MAP_URL = "https://kko.to/VgFo2pUNia";
+const NAVER_MAP_URL = "https://naver.me/52a5YRdB";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -156,7 +158,10 @@ function TheDay() {
       <div className="mt-8 grid grid-cols-7 gap-y-2 text-center text-[10px]">
         {["S","M","T","W","T","F","S"].map((day, i) => <span key={`${day}-${i}`} className="text-muted-foreground">{day}</span>)}
         {Array.from({ length: 1 }, (_, i) => <span key={`empty-${i}`} />)}
-        {days.map(day => <span key={day} className={cn("grid h-8 place-items-center", day === 21 && "font-bold text-primary underline decoration-primary underline-offset-4")}>{day}</span>)}
+        {days.map(day => <span key={day} className={cn("relative grid h-8 place-items-center", day === 21 && "font-bold text-primary")}>
+          {day === 21 && <><span aria-hidden="true" className="absolute left-1/2 top-1/2 h-7 w-8 -translate-x-1/2 -translate-y-1/2 rotate-[-7deg] rounded-[48%] border border-primary/80" /><span aria-hidden="true" className="absolute left-1/2 top-1/2 h-[1.65rem] w-[2.1rem] -translate-x-1/2 -translate-y-1/2 rotate-[5deg] rounded-[46%] border border-primary/45" /></>}
+          <span className="relative z-10">{day}</span>
+        </span>)}
       </div>
       <div className="mt-6 grid grid-cols-4 gap-2 text-center">{["DAY","HOUR","MIN","SEC"].map((label, i) => <div key={label}><p className="text-lg text-primary">{String(values[i]).padStart(2,"0")}</p><p className="text-[8px] text-muted-foreground">{label}</p></div>)}</div>
     </div></section>
@@ -168,12 +173,11 @@ function Album() {
 }
 
 function Location() {
-  const linkNotice = () => toast("길찾기 링크를 추가해 주세요.");
   return <section className="px-7 pb-24"><SectionTitle title="location" />
     {MAP_EMBED_URL ? <div className="aspect-[16/10] w-full overflow-hidden border border-primary/20"><iframe src={MAP_EMBED_URL} title="예식장 약도" loading="lazy" allowFullScreen className="h-full w-full touch-pan-x touch-pan-y" style={{ border: 0 }} /></div> : <ImageSlot src={IMAGE_SLOTS.map} label="예식장 약도" className="aspect-[16/10]" />}
     <div className="mt-5"><p className="font-medium">서면 헤리움</p><p className="mt-1 text-xs leading-5 text-muted-foreground">부산 부산진구 중앙대로666번길 50</p></div>
-    <div className="mt-5 grid grid-cols-2 gap-2"><Button type="button" onClick={() => window.open(KAKAO_MAP_URL, "_blank", "noopener,noreferrer")}><MapPin />카카오 길찾기</Button><Button type="button" onClick={linkNotice}><MapPin />네이버 길찾기</Button></div>
-    <div className="mt-6 border-t border-border pt-5 text-xs leading-5"><p><span className="mr-3 font-mono text-primary">PARKING</span>건물 내<br />지하 주차장 이용 / 하객 3시간</p></div>
+    <div className="mt-5 grid grid-cols-2 gap-2"><Button type="button" onClick={() => window.open(KAKAO_MAP_URL, "_blank", "noopener,noreferrer")}><MapPin />카카오 길찾기</Button><Button type="button" onClick={() => window.open(NAVER_MAP_URL, "_blank", "noopener,noreferrer")}><MapPin />네이버 길찾기</Button></div>
+    <div className="mt-6 border-t border-border pt-5 text-xs leading-5"><p><span className="mr-3 font-mono text-primary">PARKING</span>건물 내 지하주차장 이용 / 하객 3시간 가능</p></div>
   </section>;
 }
 

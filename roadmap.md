@@ -6,3 +6,8 @@
 - [x] Connect the Kakao Map link and update the notice copy.
 - [x] Remove the guestbook from the invitation.
 - [x] Verify the finished invitation on mobile.
+- [x] Add the Naver Map destination link.
+- [x] Update the parking guidance wording.
+- [x] Replace the map placeholder with a refined illustrated venue map.
+- [x] Mark February 21 with a hand-drawn circle.
+- [x] Verify the updated map, date marker, and links on mobile.
