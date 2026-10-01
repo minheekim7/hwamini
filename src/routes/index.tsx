@@ -173,7 +173,7 @@ function Location() {
     {MAP_EMBED_URL ? <div className="aspect-[16/10] w-full overflow-hidden border border-primary/20"><iframe src={MAP_EMBED_URL} title="예식장 약도" loading="lazy" allowFullScreen className="h-full w-full touch-pan-x touch-pan-y" style={{ border: 0 }} /></div> : <ImageSlot src={IMAGE_SLOTS.map} label="예식장 약도" className="aspect-[16/10]" />}
     <div className="mt-5"><p className="font-medium">서면 헤리움</p><p className="mt-1 text-xs leading-5 text-muted-foreground">부산 부산진구 중앙대로666번길 50</p></div>
     <div className="mt-5 grid grid-cols-2 gap-2"><Button type="button" onClick={() => window.open(KAKAO_MAP_URL, "_blank", "noopener,noreferrer")}><MapPin />카카오 길찾기</Button><Button type="button" onClick={linkNotice}><MapPin />네이버 길찾기</Button></div>
-    <div className="mt-6 border-t border-border pt-5 text-xs leading-5"><p><span className="mr-3 font-mono text-primary">PARKING</span>건물 내 지하 주차장 이용 / 하객 3시간</p></div>
+    <div className="mt-6 border-t border-border pt-5 text-xs leading-5"><p><span className="mr-3 font-mono text-primary">PARKING</span>건물 내<br />지하 주차장 이용 / 하객 3시간</p></div>
   </section>;
 }
 
