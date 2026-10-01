@@ -14,7 +14,30 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      guestbook_messages: {
+        Row: {
+          author: string
+          color_index: number
+          content: string
+          created_at: string
+          id: string
+        }
+        Insert: {
+          author: string
+          color_index: number
+          content: string
+          created_at?: string
+          id?: string
+        }
+        Update: {
+          author?: string
+          color_index?: number
+          content?: string
+          created_at?: string
+          id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
