@@ -15,4 +15,4 @@
 - [x] Add subway directions below parking information.
 - [x] Replace the background music with the uploaded track.
 - [x] Add a film-loading reveal to the first photo.
-- [ ] Verify the map, music, and film reveal on mobile.
+- [x] Verify the map, music, and film reveal on mobile.
