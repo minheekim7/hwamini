@@ -48,14 +48,20 @@ const KAKAO_MAP_URL = "https://kko.to/VgFo2pUNia";
 const NAVER_MAP_URL = "https://naver.me/52a5YRdB";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
+  loader: async () => ({ origin: await getRequestOrigin() }),
+  head: ({ loaderData }) => ({
     meta: [
       { title: "정강화 · 김민희 결혼식에 초대합니다" },
       { name: "description", content: "2027년 2월 21일 오후 2시, 서면 헤리움에서 정강화와 김민희의 결혼식이 열립니다." },
-      { property: "og:title", content: "정강화 · 김민희 결혼식에 초대합니다" },
-      { property: "og:description", content: "2027년 2월 21일 오후 2시, 서면 헤리움에서 정강화와 김민희의 결혼식이 열립니다." },
+      { property: "og:title", content: "강화🤍민희 Happy wedding day" },
+      { property: "og:description", content: "2027년 2월 21일 헤리움 웨딩홀" },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: `${loaderData.origin}${ogImage.url}` },
+      { property: "og:url", content: `${loaderData.origin}/` },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "강화🤍민희 Happy wedding day" },
+      { name: "twitter:description", content: "2027년 2월 21일 헤리움 웨딩홀" },
+      { name: "twitter:image", content: `${loaderData.origin}${ogImage.url}` },
     ],
   }),
   component: Invitation,
