@@ -86,7 +86,7 @@ function Hero() {
             <div className="absolute inset-x-[1.4%] bottom-[7%] top-[7%] overflow-hidden bg-card">
               <ImageSlot src={IMAGE_SLOTS.hero} label="대표 사진" className="h-full" />
             </div>
-            <img src="/film-frame.png" alt="" className="pointer-events-none absolute inset-0 z-10 h-full w-full object-fill" />
+            <img src="/film-frame.png?v=2" alt="" className="pointer-events-none absolute inset-0 z-10 h-full w-full object-fill" />
           </div>
           <p className="mt-3 text-[28px] leading-none text-primary">〈Bride〉</p>
         </div>
@@ -123,7 +123,7 @@ function InvitationText() {
       <Button type="button" variant="ghost" size="icon" className="plain absolute right-7 top-7 z-10 size-10 border-0 bg-transparent p-0 text-primary" onClick={toggleMusic} aria-label={playing ? "배경음악 정지" : "배경음악 재생"}>
         {playing ? <Pause className="size-5 opacity-50" /> : <Play className="size-5 fill-current" />}
       </Button>
-      <img src="/asterisk.png" alt="" className="mx-auto h-8 w-8 object-contain" />
+      <img src="/asterisk.png?v=2" alt="" className="mx-auto h-8 w-8 object-contain" />
       <div className="mt-7 text-sm"><p><span className="text-muted-foreground">〈신랑아버지〉 · 〈신랑어머니〉의 장남</span> 〈신랑이름〉</p><p className="mt-2"><span className="text-muted-foreground">〈신부아버지〉 · 〈신부어머니〉의 장녀</span> 〈신부이름〉</p></div>
       <div className="mx-auto mt-12 max-w-xs space-y-2 break-keep text-[14px] leading-7 text-foreground/85">
         <p className="pt-3">힘든 날에도 서로의 손을 놓지 않고<br />함께 걸어온 길이 저희의 답이었습니다.</p>
@@ -209,7 +209,7 @@ function Footer() {
 
 function Invitation() {
   return <main className="relative isolate min-h-screen overflow-hidden bg-background text-foreground antialiased [&_button]:!rounded-none [&_button]:!text-primary [&_button]:!shadow-none [&_button:not(.plain)]:!border [&_button:not(.plain)]:!border-primary [&_button:not(.plain)]:!bg-white/20">
-    <img src="/paper-texture.jpg" alt="" className="pointer-events-none fixed inset-0 -z-10 h-full w-full object-cover" onError={event => { event.currentTarget.hidden = true; }} /><div className="pointer-events-none fixed inset-0 -z-[5] bg-wash" />
+    <img src="/paper-texture.jpg?v=2" alt="" className="pointer-events-none fixed inset-0 -z-10 h-full w-full object-cover" onError={event => { event.currentTarget.hidden = true; }} /><div className="pointer-events-none fixed inset-0 -z-[5] bg-wash" />
     <div className="relative mx-auto min-h-screen max-w-[480px] overflow-hidden border-x border-primary/10 bg-background/35 shadow-[0_0_60px_color-mix(in_oklab,var(--foreground)_8%,transparent)]">
       <Hero /><InvitationText /><section className="w-full"><ImageSlot src={IMAGE_SLOTS.middle} label="중간 사진" className="aspect-square" /></section><TheDay /><Album /><Location /><Notice /><Account /><Guestbook /><Footer />
     </div>
