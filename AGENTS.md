@@ -9,4 +9,4 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- Keep the invitation as a single `/` route; guestbook data is public and realtime through Lovable Cloud because the invitation is shareable without sign-in.
+- Keep the invitation as a single public `/` route with no sign-in; the guestbook is intentionally not shown.
