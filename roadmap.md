@@ -11,3 +11,8 @@
 - [x] Replace the map placeholder with a refined illustrated venue map.
 - [x] Mark February 21 with a hand-drawn circle.
 - [x] Verify the updated map, date marker, and links on mobile.
+- [x] Replace the map with transparent single-line artwork and corrected labels.
+- [x] Add subway directions below parking information.
+- [x] Replace the background music with the uploaded track.
+- [x] Add a film-loading reveal to the first photo.
+- [x] Verify the map, music, and film reveal on mobile.

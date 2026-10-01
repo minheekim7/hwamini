@@ -25,7 +25,7 @@ import galleryPhoto05 from "@/assets/wedding/gallery-05.jpeg.asset.json";
 import galleryPhoto06 from "@/assets/wedding/gallery-06.jpeg.asset.json";
 import galleryPhoto07 from "@/assets/wedding/gallery-07.jpeg.asset.json";
 import galleryPhoto08 from "@/assets/wedding/gallery-08.jpeg.asset.json";
-import heriumMap from "@/assets/herium-map.png";
+import weddingMusic from "@/assets/audio/Dear.mp4.asset.json";
 
 const WEDDING_DATE = new Date("2027-02-21T14:00:00+09:00");
 const WEDDING_TIME_LABEL = "2:00 PM";
@@ -41,7 +41,6 @@ const IMAGE_SLOTS = {
     galleryPhoto07.url,
     galleryPhoto08.url,
   ],
-  map: heriumMap,
 };
 const PHOTOS_READY = true;
 const MAP_EMBED_URL = "";
@@ -82,6 +81,42 @@ function ImageSlot({ src, label, className = "aspect-[4/5]" }: { src: string; la
   return <img src={src} alt={label} onError={() => setFailed(true)} className={cn("w-full object-cover", className)} />;
 }
 
+function VenueMap() {
+  return (
+    <svg viewBox="0 0 720 450" role="img" aria-labelledby="venue-map-title venue-map-description" className="h-auto w-full overflow-visible text-foreground">
+      <title id="venue-map-title">서면 헤리움 약도</title>
+      <desc id="venue-map-description">전포역과 범내골역에서 서면 헤리움까지 찾아오는 길</desc>
+      <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
+        <path d="M36 78H430L500 151L654 68" />
+        <path d="M36 218H438L486 245L662 245" />
+        <path d="M36 348H660" />
+        <path d="M75 48V348M185 48V348M295 48V348M405 48V348" />
+        <path d="M430 28L500 151L486 245L486 348" />
+        <path d="M438 78L570 210L662 348" />
+      </g>
+      <g fill="var(--color-background)" stroke="var(--color-primary)" strokeWidth="2">
+        <circle cx="405" cy="78" r="35" />
+        <circle cx="660" cy="348" r="36" />
+        <path d="M298 192h144v102H298z" />
+      </g>
+      <g fill="currentColor" fontFamily="var(--font-sans)" fontSize="13" textAnchor="middle">
+        <text x="405" y="73">2호선</text><text x="405" y="91">전포역</text>
+        <text x="355" y="111">3번 출구</text><text x="459" y="111">1번 출구</text>
+        <text x="130" y="178">경남공고</text><text x="548" y="188">지오플레이스</text>
+        <text x="130" y="268">쥬디스 태화 신관</text><text x="355" y="330">교보생명 · 버스</text>
+        <text x="91" y="378">서면로터리</text><text x="429" y="378">S-OIL 주유소</text>
+        <text x="660" y="343">1호선</text><text x="660" y="361">범내골역</text>
+        <text x="610" y="321">8번 출구</text><text x="521" y="58">황령터널</text>
+      </g>
+      <g fill="var(--color-primary)" fontFamily="var(--font-sans)" textAnchor="middle">
+        <text x="370" y="224" fontSize="14">더샵 센트럴스타 E동 2층</text>
+        <text x="370" y="251" fontSize="22" fontWeight="600">헤리움웨딩홀</text>
+        <path d="M350 294l8 12h-16zM397 294l8 12h-16z" />
+      </g>
+    </svg>
+  );
+}
+
 function Hero() {
   return (
     <section className="relative min-h-[100svh] p-7 sm:p-10">
@@ -93,9 +128,9 @@ function Hero() {
           <p className="mb-3 text-[28px] leading-none text-primary">Jeong ganghwa</p>
           <div className="relative aspect-[813/603] w-[236px]">
             <div className="absolute inset-x-[1.4%] bottom-[7%] top-[7%] overflow-hidden bg-card">
-              <ImageSlot src={IMAGE_SLOTS.hero} label="대표 사진" className="h-full" />
+              <ImageSlot src={IMAGE_SLOTS.hero} label="대표 사진" className="film-photo-reveal h-full" />
             </div>
-            <img src="/film-frame.png?v=2" alt="" className="pointer-events-none absolute inset-0 z-10 h-full w-full object-fill" />
+            <img src="/film-frame.png?v=2" alt="" className="film-frame-play pointer-events-none absolute inset-0 z-10 h-full w-full object-fill" />
           </div>
           <p className="mt-3 text-[28px] leading-none text-primary">Kim minhee</p>
         </div>
@@ -128,7 +163,9 @@ function InvitationText() {
   };
   return (
     <section className="rise relative px-7 pb-24 pt-40 text-center">
-      <audio ref={audioRef} src="/bgm.mp3" loop autoPlay preload="auto" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+      <audio ref={audioRef} loop autoPlay preload="auto" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}>
+        <source src={weddingMusic.url} type="audio/mp4" />
+      </audio>
       <Button type="button" variant="ghost" size="icon" className="plain absolute right-7 top-7 z-10 size-10 border-0 bg-transparent p-0 text-primary" onClick={toggleMusic} aria-label={playing ? "배경음악 정지" : "배경음악 재생"}>
         {playing ? <Pause className="size-5 opacity-50" /> : <Play className="size-5 fill-current" />}
       </Button>
@@ -174,10 +211,13 @@ function Album() {
 
 function Location() {
   return <section className="px-7 pb-24"><SectionTitle title="location" />
-    {MAP_EMBED_URL ? <div className="aspect-[16/10] w-full overflow-hidden border border-primary/20"><iframe src={MAP_EMBED_URL} title="예식장 약도" loading="lazy" allowFullScreen className="h-full w-full touch-pan-x touch-pan-y" style={{ border: 0 }} /></div> : <ImageSlot src={IMAGE_SLOTS.map} label="예식장 약도" className="aspect-[16/10]" />}
+    {MAP_EMBED_URL ? <div className="aspect-[16/10] w-full overflow-hidden border border-primary/20"><iframe src={MAP_EMBED_URL} title="예식장 약도" loading="lazy" allowFullScreen className="h-full w-full touch-pan-x touch-pan-y" style={{ border: 0 }} /></div> : <VenueMap />}
     <div className="mt-5"><p className="font-medium">서면 헤리움</p><p className="mt-1 text-xs leading-5 text-muted-foreground">부산 부산진구 중앙대로666번길 50</p></div>
     <div className="mt-5 grid grid-cols-2 gap-2"><Button type="button" onClick={() => window.open(KAKAO_MAP_URL, "_blank", "noopener,noreferrer")}><MapPin />카카오 길찾기</Button><Button type="button" onClick={() => window.open(NAVER_MAP_URL, "_blank", "noopener,noreferrer")}><MapPin />네이버 길찾기</Button></div>
-    <div className="mt-6 border-t border-border pt-5 text-xs leading-5"><p><span className="mr-3 font-mono text-primary">PARKING</span>건물 내 지하주차장 이용 / 하객 3시간 가능</p></div>
+    <div className="mt-6 space-y-4 border-t border-border pt-5 text-xs leading-5">
+      <p><span className="mr-3 font-mono text-primary">PARKING</span>건물 내 지하주차장 이용 / 하객 3시간 가능</p>
+      <div className="grid grid-cols-[4.5rem_1fr] gap-3"><span className="font-mono text-primary">SUBWAY</span><div><p>1호선 범내골역 8번 출구에서 도보 5분</p><p className="mt-1">2호선 전문역 1·3번 출구에서 도보 7분</p></div></div>
+    </div>
   </section>;
 }
 
