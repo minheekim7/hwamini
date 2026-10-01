@@ -10,4 +10,4 @@
 - [x] Update the parking guidance wording.
 - [x] Replace the map placeholder with a refined illustrated venue map.
 - [x] Mark February 21 with a hand-drawn circle.
-- [ ] Verify the updated map, date marker, and links on mobile.
+- [x] Verify the updated map, date marker, and links on mobile.
