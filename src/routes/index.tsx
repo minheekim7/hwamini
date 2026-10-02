@@ -289,7 +289,7 @@ function FinalMessage() {
         <img src={finalMessagePhoto.url} alt="나란히 앉아 손을 맞잡은 정강화와 김민희" className="h-full w-full object-cover opacity-55" />
         <div className="absolute inset-0 bg-wash" />
         <img src={handwritingLine01} alt="민희와 행복하게 잘 살겠습니다! 아들" className="absolute left-[5%] top-[16%] w-[88%] -rotate-2" />
-        <img src={handwritingLine02} alt="축하해주셔서 다들 감사합니다." className="absolute bottom-[17%] right-[4%] w-[78%] rotate-2" />
+        <img src={handwritingLine02} alt="축하해주셔서 다들 감사합니다." className="absolute bottom-[16%] right-[3%] w-[88%] rotate-2" />
       </div>
     </section>
   );
