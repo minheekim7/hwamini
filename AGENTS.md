@@ -10,4 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep the invitation as a single public `/` route with no sign-in; the guestbook is intentionally not shown.
-- Keep the entry reveal and all invitation sections inside the public index route so the one-page experience remains uninterrupted.
+- Keep all invitation sections inside the public index route and show the invitation immediately without an entry reveal.
