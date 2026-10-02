@@ -190,14 +190,27 @@
 @utility font-typewriter { font-family: var(--font-typewriter); }
 @utility font-script { font-family: var(--font-script); }
 
+.film-photo {
+  opacity: 0;
+  transform: translateY(-115%) scale(1.04);
+}
+
+.film-frame {
+  transform: translate(0) rotate(0);
+}
+
 .film-aperture::after {
-  animation: film-flicker 2.8s steps(1, end) .25s both;
   background: var(--color-primary-foreground);
   content: "";
   inset: 0;
+  opacity: 0;
   pointer-events: none;
   position: absolute;
   z-index: 2;
+}
+
+.film-aperture--playing::after {
+  animation: film-flicker 2.8s steps(1, end) .25s both;
 }
 
 .polaroid-frame {
@@ -226,7 +239,7 @@
 }
 
 .forest-opening__panel {
-  animation-duration: 2.6s;
+  animation-duration: 3.4s;
   animation-fill-mode: forwards;
   animation-timing-function: cubic-bezier(.7, 0, .2, 1);
   bottom: 0;
@@ -258,6 +271,10 @@
   width: 100vw;
 }
 
+.forest-opening__image::-webkit-media-controls {
+  display: none;
+}
+
 .forest-opening__image--left { left: 0; object-position: center; }
 .forest-opening__image--right { object-position: center; right: 0; }
 
@@ -282,5 +299,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .rise, .scroll-bounce, .film-photo-reveal, .film-frame-play, .film-aperture::after { animation: none; }
+  .film-photo { opacity: 1; transform: none; }
   .forest-opening { display: none; }
 }
