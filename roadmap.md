@@ -22,3 +22,6 @@
 - [x] Overlay the uploaded handwriting naturally on the final couple photo.
 - [x] Restyle the album as staggered polaroid prints.
 - [x] Add a forest-window opening reveal before the invitation.
+- [x] Use the uploaded forest video inside the opening reveal.
+- [x] Start the hero film-camera effect only after the opening finishes.
+- [x] Add a larger Korean February label above the calendar.

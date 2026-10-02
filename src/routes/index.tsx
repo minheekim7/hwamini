@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ChevronDown,
   Copy,
@@ -31,6 +31,7 @@ import finalMessagePhoto from "@/assets/wedding/final-message-photo.jpeg.asset.j
 import handwritingLine01 from "@/assets/handwriting/line-01.png";
 import handwritingLine02 from "@/assets/handwriting/line-02.png";
 import weddingMusic from "@/assets/audio/Dear.mp4.asset.json";
+import forestOpeningVideo from "@/assets/opening/forest-window-opening.mov.asset.json";
 
 const WEDDING_DATE = new Date("2027-02-21T14:00:00+09:00");
 const WEDDING_TIME_LABEL = "2:00 PM";
@@ -128,7 +129,7 @@ function VenueMap() {
   );
 }
 
-function Hero() {
+function Hero({ playFilm }: { playFilm: boolean }) {
   return (
     <section className="relative min-h-[100svh] p-7 sm:p-10">
       <div className="relative z-10 flex h-[calc(100svh-3.5rem)] flex-col justify-between font-typewriter">
@@ -138,10 +139,10 @@ function Hero() {
         <div className="absolute left-1/2 top-1/2 flex w-full -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center">
           <p className="mb-3 text-[28px] leading-none text-primary">Jeong ganghwa</p>
           <div className="relative aspect-[813/603] w-[236px]">
-            <div className="film-aperture absolute inset-x-[1.4%] bottom-[7%] top-[7%] overflow-hidden bg-card">
-              <ImageSlot src={IMAGE_SLOTS.hero} label="대표 사진" className="film-photo-reveal h-full" />
+            <div className={cn("film-aperture absolute inset-x-[1.4%] bottom-[7%] top-[7%] overflow-hidden bg-card", playFilm && "film-aperture--playing")}>
+              <ImageSlot src={IMAGE_SLOTS.hero} label="대표 사진" className={cn("film-photo h-full", playFilm && "film-photo-reveal")} />
             </div>
-            <img src="/film-frame.png?v=2" alt="" className="film-frame-play pointer-events-none absolute inset-0 z-10 h-full w-full object-fill" />
+            <img src="/film-frame.png?v=2" alt="" className={cn("film-frame pointer-events-none absolute inset-0 z-10 h-full w-full object-fill", playFilm && "film-frame-play")} />
           </div>
           <p className="mt-3 text-[28px] leading-none text-primary">Kim minhee</p>
         </div>
@@ -154,12 +155,13 @@ function Hero() {
   );
 }
 
-function ForestOpening() {
+function ForestOpening({ onComplete }: { onComplete: () => void }) {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setVisible(false);
+      onComplete();
       return;
     }
 
@@ -168,13 +170,14 @@ function ForestOpening() {
     const timer = window.setTimeout(() => {
       document.documentElement.style.overflow = previousOverflow;
       setVisible(false);
-    }, 3100);
+      onComplete();
+    }, 3800);
 
     return () => {
       window.clearTimeout(timer);
       document.documentElement.style.overflow = previousOverflow;
     };
-  }, []);
+  }, [onComplete]);
 
   if (!visible) return null;
 
@@ -182,11 +185,11 @@ function ForestOpening() {
     <div className="forest-opening" aria-hidden="true">
       <div className="forest-opening__light" />
       <div className="forest-opening__panel forest-opening__panel--left">
-        <img src={galleryPhoto03.url} alt="" className="forest-opening__image forest-opening__image--left" />
+        <video src={forestOpeningVideo.url} autoPlay muted playsInline preload="auto" className="forest-opening__image forest-opening__image--left" />
         <span className="forest-opening__handle forest-opening__handle--left" />
       </div>
       <div className="forest-opening__panel forest-opening__panel--right">
-        <img src={galleryPhoto03.url} alt="" className="forest-opening__image forest-opening__image--right" />
+        <video src={forestOpeningVideo.url} autoPlay muted playsInline preload="auto" className="forest-opening__image forest-opening__image--right" />
         <span className="forest-opening__handle forest-opening__handle--right" />
       </div>
     </div>
@@ -242,7 +245,9 @@ function TheDay() {
   const days = Array.from({ length: 28 }, (_, index) => index + 1);
   return (
     <section className="bg-white/75 px-7 py-12"><SectionTitle title="the day" /><div className="mx-auto w-[88%] font-typewriter">
-      <p className="text-center text-xs">FEBRUARY 2027</p><p className="mt-3 text-center text-[11px] text-primary">{WEDDING_TIME_LABEL}</p>
+      <p className="text-center text-xs">FEBRUARY 2027</p>
+      <p className="mt-2 text-center font-sans text-xl font-medium text-primary">2027년 2월</p>
+      <p className="mt-3 text-center text-sm text-primary">{WEDDING_TIME_LABEL}</p>
       <div className="mt-8 grid grid-cols-7 gap-y-2 text-center text-[10px]">
         {["S","M","T","W","T","F","S"].map((day, i) => <span key={`${day}-${i}`} className="text-muted-foreground">{day}</span>)}
         {Array.from({ length: 1 }, (_, i) => <span key={`empty-${i}`} />)}
@@ -302,11 +307,14 @@ function Footer() {
 }
 
 function Invitation() {
+  const [openingComplete, setOpeningComplete] = useState(false);
+  const finishOpening = useCallback(() => setOpeningComplete(true), []);
+
   return <main className="relative isolate min-h-screen overflow-hidden bg-background text-foreground antialiased [&_button]:!rounded-none [&_button]:!text-primary [&_button]:!shadow-none [&_button:not(.plain)]:!border [&_button:not(.plain)]:!border-primary [&_button:not(.plain)]:!bg-white/20">
-    <ForestOpening />
+    <ForestOpening onComplete={finishOpening} />
     <img src="/paper-texture.jpg?v=2" alt="" className="pointer-events-none fixed inset-0 -z-10 h-full w-full object-cover" onError={event => { event.currentTarget.hidden = true; }} /><div className="pointer-events-none fixed inset-0 -z-[5] bg-wash" />
     <div className="relative mx-auto min-h-screen max-w-[480px] overflow-hidden border-x border-primary/10 bg-background/35 shadow-[0_0_60px_color-mix(in_oklab,var(--foreground)_8%,transparent)]">
-      <Hero /><InvitationText /><TheDay /><Album /><Location /><Notice /><Account /><FinalMessage /><Footer />
+      <Hero playFilm={openingComplete} /><InvitationText /><TheDay /><Album /><Location /><Notice /><Account /><FinalMessage /><Footer />
     </div>
   </main>;
 }
