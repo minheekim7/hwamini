@@ -19,3 +19,6 @@
 - [x] Redraw the venue map to follow the supplied reference more closely.
 - [x] Match the subway spacing to parking and correct Jeonpo Station.
 - [x] Replace the invitation wording and strengthen the opening film effect.
+- [x] Overlay the uploaded handwriting naturally on the final couple photo.
+- [x] Restyle the album as staggered polaroid prints.
+- [x] Add a forest-window opening reveal before the invitation.
