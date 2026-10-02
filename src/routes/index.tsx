@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ChevronDown,
   Copy,
@@ -308,7 +308,7 @@ function Footer() {
 
 function Invitation() {
   const [openingComplete, setOpeningComplete] = useState(false);
-  const finishOpening = () => setOpeningComplete(true);
+  const finishOpening = useCallback(() => setOpeningComplete(true), []);
 
   return <main className="relative isolate min-h-screen overflow-hidden bg-background text-foreground antialiased [&_button]:!rounded-none [&_button]:!text-primary [&_button]:!shadow-none [&_button:not(.plain)]:!border [&_button:not(.plain)]:!border-primary [&_button:not(.plain)]:!bg-white/20">
     <ForestOpening onComplete={finishOpening} />
