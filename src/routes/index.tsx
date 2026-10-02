@@ -27,6 +27,9 @@ import galleryPhoto05 from "@/assets/wedding/gallery-05.jpeg.asset.json";
 import galleryPhoto06 from "@/assets/wedding/gallery-06.jpeg.asset.json";
 import galleryPhoto07 from "@/assets/wedding/gallery-07.jpeg.asset.json";
 import galleryPhoto08 from "@/assets/wedding/gallery-08.jpeg.asset.json";
+import finalMessagePhoto from "@/assets/wedding/final-message-photo.jpeg.asset.json";
+import handwritingLine01 from "@/assets/handwriting/line-01.png";
+import handwritingLine02 from "@/assets/handwriting/line-02.png";
 import weddingMusic from "@/assets/audio/Dear.mp4.asset.json";
 
 const WEDDING_DATE = new Date("2027-02-21T14:00:00+09:00");
@@ -151,6 +154,45 @@ function Hero() {
   );
 }
 
+function ForestOpening() {
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setVisible(false);
+      return;
+    }
+
+    const previousOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    const timer = window.setTimeout(() => {
+      document.documentElement.style.overflow = previousOverflow;
+      setVisible(false);
+    }, 3100);
+
+    return () => {
+      window.clearTimeout(timer);
+      document.documentElement.style.overflow = previousOverflow;
+    };
+  }, []);
+
+  if (!visible) return null;
+
+  return (
+    <div className="forest-opening" aria-hidden="true">
+      <div className="forest-opening__light" />
+      <div className="forest-opening__panel forest-opening__panel--left">
+        <img src={galleryPhoto03.url} alt="" className="forest-opening__image forest-opening__image--left" />
+        <span className="forest-opening__handle forest-opening__handle--left" />
+      </div>
+      <div className="forest-opening__panel forest-opening__panel--right">
+        <img src={galleryPhoto03.url} alt="" className="forest-opening__image forest-opening__image--right" />
+        <span className="forest-opening__handle forest-opening__handle--right" />
+      </div>
+    </div>
+  );
+}
+
 function InvitationText() {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -215,7 +257,8 @@ function TheDay() {
 }
 
 function Album() {
-  return <section className="py-12"><div className="px-7"><SectionTitle title="album" /></div><Carousel opts={{ align: "start", loop: false }}><CarouselContent className="ml-3">{IMAGE_SLOTS.gallery.map((src, i) => <CarouselItem key={src} className="basis-[78%] pl-3"><ImageSlot src={src} label={`앨범 사진 ${i + 1}`} /></CarouselItem>)}</CarouselContent></Carousel></section>;
+  const rotations = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2"];
+  return <section className="overflow-hidden py-12"><div className="px-7"><SectionTitle title="album" /></div><Carousel opts={{ align: "start", loop: false }}><CarouselContent className="ml-1 py-5">{IMAGE_SLOTS.gallery.map((src, i) => <CarouselItem key={src} className="basis-[82%] pl-5"><figure className={cn("polaroid-frame", rotations[i % rotations.length], i % 2 === 1 && "mt-7")}><ImageSlot src={src} label={`앨범 사진 ${i + 1}`} className="aspect-[4/5]" /><figcaption className="mt-4 flex items-center justify-between font-typewriter text-[9px] text-primary/65"><span>G &amp; M</span><span>{String(i + 1).padStart(2, "0")}</span></figcaption></figure></CarouselItem>)}</CarouselContent></Carousel></section>;
 }
 
 function Location() {
@@ -239,6 +282,19 @@ function Account() {
   return <section className="px-7 pb-24"><SectionTitle title="account" /><Accordion type="single" collapsible>{["신랑측 계좌번호", "신부측 계좌번호"].map((title, i) => <AccordionItem key={title} value={`account-${i}`} className="border-0"><AccordionTrigger className="px-4">{title}</AccordionTrigger><AccordionContent className="px-4"><div className="flex items-center justify-between gap-6 py-4"><div className="text-xs"><p>〈은행명〉 〈계좌번호〉</p><p className="mt-1 text-muted-foreground">예금주 〈이름〉</p></div><Button type="button" variant="ghost" size="icon" onClick={copy} aria-label="계좌번호 복사"><Copy /></Button></div></AccordionContent></AccordionItem>)}</Accordion></section>;
 }
 
+function FinalMessage() {
+  return (
+    <section className="px-7 pb-24">
+      <div className="final-message relative mx-auto aspect-[3/4] max-w-sm overflow-hidden bg-paper">
+        <img src={finalMessagePhoto.url} alt="나란히 앉아 손을 맞잡은 정강화와 김민희" className="h-full w-full object-cover opacity-55" />
+        <div className="absolute inset-0 bg-wash" />
+        <img src={handwritingLine01} alt="민희와 행복하게 잘 살겠습니다! 아들" className="absolute left-[5%] top-[16%] w-[88%] -rotate-2" />
+        <img src={handwritingLine02} alt="축하해주셔서 다들 감사합니다." className="absolute bottom-[16%] right-[3%] w-[88%] rotate-2" />
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   const copyLink = async () => { await navigator.clipboard.writeText(window.location.href); toast("링크를 복사했어요."); };
   const share = async () => { if (navigator.share) await navigator.share({ title: "정강화 · 김민희 결혼식에 초대합니다", url: window.location.href }); else await copyLink(); };
@@ -247,9 +303,10 @@ function Footer() {
 
 function Invitation() {
   return <main className="relative isolate min-h-screen overflow-hidden bg-background text-foreground antialiased [&_button]:!rounded-none [&_button]:!text-primary [&_button]:!shadow-none [&_button:not(.plain)]:!border [&_button:not(.plain)]:!border-primary [&_button:not(.plain)]:!bg-white/20">
+    <ForestOpening />
     <img src="/paper-texture.jpg?v=2" alt="" className="pointer-events-none fixed inset-0 -z-10 h-full w-full object-cover" onError={event => { event.currentTarget.hidden = true; }} /><div className="pointer-events-none fixed inset-0 -z-[5] bg-wash" />
     <div className="relative mx-auto min-h-screen max-w-[480px] overflow-hidden border-x border-primary/10 bg-background/35 shadow-[0_0_60px_color-mix(in_oklab,var(--foreground)_8%,transparent)]">
-      <Hero /><InvitationText /><TheDay /><Album /><Location /><Notice /><Account /><Footer />
+      <Hero /><InvitationText /><TheDay /><Album /><Location /><Notice /><Account /><FinalMessage /><Footer />
     </div>
   </main>;
 }
