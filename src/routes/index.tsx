@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ChevronDown,
   Copy,
@@ -31,7 +31,6 @@ import finalMessagePhoto from "@/assets/wedding/final-message-photo.jpeg.asset.j
 import handwritingLine01 from "@/assets/handwriting/line-01.png";
 import handwritingLine02 from "@/assets/handwriting/line-02.png";
 import weddingMusic from "@/assets/audio/Dear.mp4.asset.json";
-import forestOpeningVideo from "@/assets/opening/forest-window-opening.mov.asset.json";
 
 const WEDDING_DATE = new Date("2027-02-21T14:00:00+09:00");
 const WEDDING_TIME_LABEL = "2:00 PM";
@@ -129,7 +128,7 @@ function VenueMap() {
   );
 }
 
-function Hero({ playFilm }: { playFilm: boolean }) {
+function Hero() {
   return (
     <section className="relative min-h-[100svh] p-7 sm:p-10">
       <div className="relative z-10 flex h-[calc(100svh-3.5rem)] flex-col justify-between font-typewriter">
@@ -139,10 +138,10 @@ function Hero({ playFilm }: { playFilm: boolean }) {
         <div className="absolute left-1/2 top-1/2 flex w-full -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center">
           <p className="mb-3 text-[28px] leading-none text-primary">Jeong ganghwa</p>
           <div className="relative aspect-[813/603] w-[236px]">
-            <div className={cn("film-aperture absolute inset-x-[1.4%] bottom-[7%] top-[7%] overflow-hidden bg-card", playFilm && "film-aperture--playing")}>
-              <ImageSlot src={IMAGE_SLOTS.hero} label="대표 사진" className={cn("film-photo h-full", playFilm && "film-photo-reveal")} />
+            <div className="film-aperture film-aperture--playing absolute inset-x-[1.4%] bottom-[7%] top-[7%] overflow-hidden bg-card">
+              <ImageSlot src={IMAGE_SLOTS.hero} label="대표 사진" className="film-photo film-photo-reveal h-full" />
             </div>
-            <img src="/film-frame.png?v=2" alt="" className={cn("film-frame pointer-events-none absolute inset-0 z-10 h-full w-full object-fill", playFilm && "film-frame-play")} />
+            <img src="/film-frame.png?v=2" alt="" className="film-frame film-frame-play pointer-events-none absolute inset-0 z-10 h-full w-full object-fill" />
           </div>
           <p className="mt-3 text-[28px] leading-none text-primary">Kim minhee</p>
         </div>
@@ -152,47 +151,6 @@ function Hero({ playFilm }: { playFilm: boolean }) {
       </div>
       <div className="absolute inset-x-0 bottom-2 z-20 text-center"><ChevronDown className="scroll-bounce mx-auto size-4 text-primary/65" /><span className="sr-only">아래로 스크롤</span></div>
     </section>
-  );
-}
-
-function ForestOpening({ onComplete }: { onComplete: () => void }) {
-  const [visible, setVisible] = useState(true);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setVisible(false);
-      onComplete();
-      return;
-    }
-
-    const previousOverflow = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    const timer = window.setTimeout(() => {
-      document.documentElement.style.overflow = previousOverflow;
-      setVisible(false);
-      onComplete();
-    }, 3800);
-
-    return () => {
-      window.clearTimeout(timer);
-      document.documentElement.style.overflow = previousOverflow;
-    };
-  }, [onComplete]);
-
-  if (!visible) return null;
-
-  return (
-    <div className="forest-opening" aria-hidden="true">
-      <div className="forest-opening__light" />
-      <div className="forest-opening__panel forest-opening__panel--left">
-        <video src={forestOpeningVideo.url} autoPlay muted playsInline preload="auto" className="forest-opening__image forest-opening__image--left" />
-        <span className="forest-opening__handle forest-opening__handle--left" />
-      </div>
-      <div className="forest-opening__panel forest-opening__panel--right">
-        <video src={forestOpeningVideo.url} autoPlay muted playsInline preload="auto" className="forest-opening__image forest-opening__image--right" />
-        <span className="forest-opening__handle forest-opening__handle--right" />
-      </div>
-    </div>
   );
 }
 
@@ -246,7 +204,7 @@ function TheDay() {
   return (
     <section className="bg-white/75 px-7 py-12"><SectionTitle title="the day" /><div className="mx-auto w-[88%] font-typewriter">
       <p className="text-center text-xs">FEBRUARY 2027</p>
-      <p className="mt-2 text-center font-sans text-xl font-medium text-primary">2027년 2월</p>
+      <p className="mt-2 text-center text-xs">2027년 2월</p>
       <p className="mt-3 text-center text-sm text-primary">{WEDDING_TIME_LABEL}</p>
       <div className="mt-8 grid grid-cols-7 gap-y-2 text-center text-[10px]">
         {["S","M","T","W","T","F","S"].map((day, i) => <span key={`${day}-${i}`} className="text-muted-foreground">{day}</span>)}
@@ -289,12 +247,12 @@ function Account() {
 
 function FinalMessage() {
   return (
-    <section className="px-7 pb-24">
-      <div className="final-message relative mx-auto aspect-[3/4] max-w-sm overflow-hidden bg-paper">
+    <section className="w-full pb-24">
+      <div className="final-message relative aspect-[3/4] w-full overflow-hidden bg-paper">
         <img src={finalMessagePhoto.url} alt="나란히 앉아 손을 맞잡은 정강화와 김민희" className="h-full w-full object-cover opacity-55" />
         <div className="absolute inset-0 bg-wash" />
-        <img src={handwritingLine01} alt="민희와 행복하게 잘 살겠습니다! 아들" className="absolute left-[5%] top-[16%] w-[88%] -rotate-2" />
-        <img src={handwritingLine02} alt="축하해주셔서 다들 감사합니다." className="absolute bottom-[16%] right-[3%] w-[88%] rotate-2" />
+        <img src={handwritingLine01} alt="민희와 행복하게 잘 살겠습니다! 아들" className="absolute left-[4%] top-[16%] w-[91%] -rotate-2 object-contain" />
+        <img src={handwritingLine02} alt="축하해주셔서 다들 감사합니다." className="absolute bottom-[18%] left-[6%] w-[86%] rotate-2 object-contain" />
       </div>
     </section>
   );
@@ -307,14 +265,10 @@ function Footer() {
 }
 
 function Invitation() {
-  const [openingComplete, setOpeningComplete] = useState(false);
-  const finishOpening = useCallback(() => setOpeningComplete(true), []);
-
   return <main className="relative isolate min-h-screen overflow-hidden bg-background text-foreground antialiased [&_button]:!rounded-none [&_button]:!text-primary [&_button]:!shadow-none [&_button:not(.plain)]:!border [&_button:not(.plain)]:!border-primary [&_button:not(.plain)]:!bg-white/20">
-    <ForestOpening onComplete={finishOpening} />
     <img src="/paper-texture.jpg?v=2" alt="" className="pointer-events-none fixed inset-0 -z-10 h-full w-full object-cover" onError={event => { event.currentTarget.hidden = true; }} /><div className="pointer-events-none fixed inset-0 -z-[5] bg-wash" />
     <div className="relative mx-auto min-h-screen max-w-[480px] overflow-hidden border-x border-primary/10 bg-background/35 shadow-[0_0_60px_color-mix(in_oklab,var(--foreground)_8%,transparent)]">
-      <Hero playFilm={openingComplete} /><InvitationText /><TheDay /><Album /><Location /><Notice /><Account /><FinalMessage /><Footer />
+      <Hero /><InvitationText /><TheDay /><Album /><Location /><Notice /><Account /><FinalMessage /><Footer />
     </div>
   </main>;
 }

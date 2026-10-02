@@ -25,3 +25,6 @@
 - [x] Use the uploaded forest video inside the opening reveal.
 - [x] Start the hero film-camera effect only after the opening finishes.
 - [x] Add a larger Korean February label above the calendar.
+- [x] Remove the forest opening so the invitation appears immediately.
+- [x] Match the Korean month label to the English label styling.
+- [x] Make the final message photo full-width and keep the bottom handwriting visible.
