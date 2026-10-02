@@ -168,18 +168,18 @@
 }
 
 @keyframes forest-left-open {
-  0%, 24% { transform: translateX(0); }
+  0%, 58% { transform: translateX(0); }
   100% { transform: translateX(-104%); }
 }
 
 @keyframes forest-right-open {
-  0%, 24% { transform: translateX(0); }
+  0%, 58% { transform: translateX(0); }
   100% { transform: translateX(104%); }
 }
 
 @keyframes forest-light-reveal {
-  0%, 18% { opacity: 0; transform: scaleX(.02); }
-  52% { opacity: .72; }
+  0%, 52% { opacity: 0; transform: scaleX(.02); }
+  72% { opacity: .72; }
   100% { opacity: 0; transform: scaleX(1); }
 }
 
