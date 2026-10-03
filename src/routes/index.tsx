@@ -94,35 +94,49 @@ function ImageSlot({ src, label, className = "aspect-[4/5]" }: { src: string; la
 
 function VenueMap() {
   return (
-    <svg viewBox="0 0 720 450" role="img" aria-labelledby="venue-map-title venue-map-description" className="h-auto w-full text-foreground">
+    <svg viewBox="0 0 720 520" role="img" aria-labelledby="venue-map-title venue-map-description" className="h-auto w-full text-foreground">
       <title id="venue-map-title">서면 헤리움 약도</title>
-      <desc id="venue-map-description">전포역과 범내골역에서 서면 헤리움까지 찾아오는 길</desc>
-      <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5">
-        <path d="M28 86H346L422 137L672 58" />
-        <path d="M28 330H672" />
-        <path d="M62 52V330M174 52V330M286 52V330" />
-        <path d="M346 86L472 170L672 330" />
-        <path d="M422 42L453 96L472 170L505 330" />
-        <path d="M346 164H454M346 248H492" />
+      <desc id="venue-map-description">전포역 1번·3번 출구와 범내골역 8번 출구에서 서면 헤리움까지 찾아오는 길</desc>
+      <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
+        <path d="M34 77L92 150L147 210L205 214L205 52" />
+        <path d="M225 50L225 177L336 178L336 50M351 50L351 177L467 177L467 47" />
+        <path d="M224 230L476 231L530 273L681 273" />
+        <path d="M224 230L224 463M349 232L349 463" />
+        <path d="M474 50L474 238L520 291L680 469" />
+        <path d="M496 48L496 225L553 276L696 276" />
+        <path d="M232 463L520 276" />
+        <path d="M251 466L537 295L680 474" />
+        <path d="M242 103H327M242 158H327M365 103H455M365 158H455" />
+        <path d="M365 250L365 344L407 383L494 383" />
+        <path d="M365 408H529" />
       </g>
-      <g fill="var(--color-background)" stroke="var(--color-primary)" strokeWidth="2">
-        <circle cx="346" cy="86" r="34" />
-        <circle cx="646" cy="330" r="34" />
-        <path d="M288 185h142v94H288z" />
+      <g fill="none" stroke="var(--color-foreground)" strokeLinecap="round" strokeWidth="1" opacity=".24" transform="translate(1.5 1)">
+        <path d="M34 77L92 150L147 210L205 214L205 52M225 50L225 177L336 178L336 50M351 50L351 177L467 177L467 47" />
+        <path d="M224 230L476 231L530 273L681 273M224 230L224 463M349 232L349 463M474 50L474 238L520 291L680 469" />
+      </g>
+      <g fill="none" stroke="var(--color-primary)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="6" opacity=".58">
+        <path d="M488 82L488 230L526 275L247 450L218 450L218 286" />
+        <path d="M218 286L218 250L349 250L349 195" />
+      </g>
+      <g fill="var(--color-background)" stroke="var(--color-primary)" strokeWidth="5">
+        <circle cx="488" cy="82" r="15" /><circle cx="488" cy="120" r="15" /><circle cx="218" cy="378" r="17" />
       </g>
       <g fill="currentColor" fontFamily="var(--font-sans)" fontSize="13" textAnchor="middle">
-        <text x="346" y="82">2호선</text><text x="346" y="100">전포역</text>
-        <text x="303" y="130">3번 출구</text><text x="397" y="130">1번 출구</text>
-        <text x="118" y="153">경남공고</text><text x="559" y="157">지오플레이스</text>
-        <text x="118" y="253">쥬디스 태화 신관</text><text x="394" y="320">교보생명 · 버스</text>
-        <text x="86" y="365">서면로터리</text><text x="477" y="365">S-OIL 주유소</text>
-        <text x="646" y="326">1호선</text><text x="646" y="344">범내골역</text>
-        <text x="590" y="311">8번 출구</text><text x="565" y="58">황령터널</text>
+        <text x="488" y="87">3</text><text x="488" y="125">1</text><text x="218" y="383">8</text>
+        <text x="563" y="91" fontSize="17" fontWeight="600">전포역 (2호선)</text>
+        <text x="145" y="373" fontSize="17" fontWeight="600">범내골역</text><text x="145" y="395" fontSize="13">(1호선)</text>
+        <text x="281" y="83">한국전력공사</text><text x="405" y="82">경남공업고등학교</text>
+        <text x="281" y="144">교보생명</text><text x="414" y="325">지오플레이스</text>
+        <text x="288" y="437" transform="rotate(-90 288 437)">동천</text>
       </g>
       <g fill="var(--color-primary)" fontFamily="var(--font-sans)" textAnchor="middle">
-        <text x="359" y="215" fontSize="13">더샵 센트럴스타 E동 2층</text>
-        <text x="359" y="246" fontSize="22" fontWeight="600">헤리움웨딩홀</text>
-        <path d="M322 280l7 11h-14zM394 280l7 11h-14z" />
+        <path d="M343 183l10 11h-20z" />
+        <text x="350" y="196" fontSize="19" fontWeight="600">더샵 센트럴스타</text>
+        <text x="350" y="220" fontSize="22" fontWeight="700">헤리움웨딩홀</text>
+        <text x="350" y="240" fontSize="13">E동 2층</text>
+      </g>
+      <g fill="currentColor" fontFamily="var(--font-sans)" fontSize="15" fontWeight="600">
+        <text x="45" y="496">← 부암역 방향</text><text x="560" y="496">문현역 방향 →</text>
       </g>
     </svg>
   );
@@ -252,7 +266,9 @@ function FinalMessage() {
         <img src={finalMessagePhoto.url} alt="나란히 앉아 손을 맞잡은 정강화와 김민희" className="h-full w-full object-cover opacity-55" />
         <div className="absolute inset-0 bg-wash" />
          <img src={handwritingLine01} alt="민희와 행복하게 잘 살겠습니다! 아들" className="absolute left-[4%] top-[16%] z-10 w-[91%] -rotate-2 object-contain" />
+         <span className="absolute right-[9%] top-[30%] z-10 rotate-[-4deg] text-base font-medium text-primary">-강화</span>
          <img src={handwritingLine02} alt="축하해주셔서 다들 감사합니다." className="absolute bottom-[17%] left-[7%] z-10 w-[86%] rotate-2 object-contain" />
+         <span className="absolute bottom-[9%] right-[10%] z-10 rotate-3 text-base font-medium text-primary">-민희</span>
       </div>
     </section>
   );
