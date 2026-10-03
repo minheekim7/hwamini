@@ -32,3 +32,5 @@
 - [x] Correct the groom's parents and change eldest son to second son.
 - [x] Recut and enlarge the second handwritten note from the original upload.
 - [x] Add translucent neutral tape to each polaroid print.
+- [x] Redraw the uploaded venue map with a transparent, lightly hand-drawn treatment.
+- [x] Add the groom's and bride's signatures beneath their final handwritten notes.
