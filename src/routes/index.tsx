@@ -181,7 +181,7 @@ function InvitationText() {
         {playing ? <Pause className="size-5 opacity-50" /> : <Play className="size-5 fill-current" />}
       </Button>
       <img src="/asterisk.png?v=2" alt="" className="mx-auto h-8 w-8 object-contain" />
-      <div className="mt-7 text-sm"><p><span className="text-muted-foreground">김아빠 · 최엄마의 장남</span> 정강화</p><p className="mt-2"><span className="text-muted-foreground">김대중 · 김정화의 장녀</span> 김민희</p></div>
+      <div className="mt-7 text-sm"><p><span className="text-muted-foreground">정태호 · 최미영의 차남</span> 정강화</p><p className="mt-2"><span className="text-muted-foreground">김대중 · 김정화의 장녀</span> 김민희</p></div>
       <div className="mx-auto mt-12 max-w-xs break-keep text-[14px] leading-7 text-foreground/85">
         <p className="pt-3">함께 숨 쉬는 매 순간이 삶의 이유가 되고,<br />서로를 꼭 안아줄 때 가장 깊은 평화를 느낍니다.</p>
         <p className="pt-7">서로에게 가장 완벽한 안식처가 되어줄 두 사람이<br />평생을 함께 걸어가고자 합니다.</p>
@@ -204,7 +204,7 @@ function TheDay() {
   return (
     <section className="bg-white/75 px-7 py-12"><SectionTitle title="the day" /><div className="mx-auto w-[88%] font-typewriter">
       <p className="text-center text-xs">FEBRUARY 2027</p>
-      <p className="mt-2 text-center text-xs">2027년 2월</p>
+      <p className="mt-2 text-center text-xs">2027년 2월 21일</p>
       <p className="mt-3 text-center text-sm text-primary">{WEDDING_TIME_LABEL}</p>
       <div className="mt-8 grid grid-cols-7 gap-y-2 text-center text-[10px]">
         {["S","M","T","W","T","F","S"].map((day, i) => <span key={`${day}-${i}`} className="text-muted-foreground">{day}</span>)}
@@ -251,8 +251,8 @@ function FinalMessage() {
       <div className="final-message relative aspect-[3/4] w-full overflow-hidden bg-paper">
         <img src={finalMessagePhoto.url} alt="나란히 앉아 손을 맞잡은 정강화와 김민희" className="h-full w-full object-cover opacity-55" />
         <div className="absolute inset-0 bg-wash" />
-        <img src={handwritingLine01} alt="민희와 행복하게 잘 살겠습니다! 아들" className="absolute left-[4%] top-[16%] w-[91%] -rotate-2 object-contain" />
-        <img src={handwritingLine02} alt="축하해주셔서 다들 감사합니다." className="absolute bottom-[18%] left-[6%] w-[86%] rotate-2 object-contain" />
+         <img src={handwritingLine01} alt="민희와 행복하게 잘 살겠습니다! 아들" className="absolute left-[4%] top-[16%] z-10 w-[91%] -rotate-2 object-contain" />
+         <img src={handwritingLine02} alt="축하해주셔서 다들 감사합니다." className="absolute bottom-[17%] left-[7%] z-10 w-[86%] rotate-2 object-contain" />
       </div>
     </section>
   );

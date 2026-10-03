@@ -99,6 +99,7 @@
   --ink: oklch(0.255 0.014 55);
   --paper: oklch(0.985 0.008 88);
   --wash: oklch(1 0 0 / 20%);
+  --tape: oklch(0.48 0.009 55 / 74%);
   --white: oklch(1 0 0);
   --note-1: oklch(1 0 0 / 40%);
   --note-2: oklch(1 0 0 / 50%);
@@ -198,11 +199,25 @@
 }
 
 .polaroid-frame {
+  position: relative;
   background: var(--color-primary-foreground);
   border: 1px solid var(--color-border);
   box-shadow: 0 14px 30px color-mix(in oklab, var(--color-foreground) 13%, transparent);
   padding: .65rem .65rem 1.15rem;
   transition: transform 300ms ease;
+}
+
+.polaroid-frame::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -.58rem;
+  left: 50%;
+  width: 27%;
+  height: 1.55rem;
+  transform: translateX(-50%) rotate(-3deg);
+  background: var(--tape);
+  clip-path: polygon(0 7%, 100% 0, 98% 32%, 100% 73%, 97% 95%, 2% 100%, 0 69%, 2% 36%);
 }
 
 .polaroid-frame img {
