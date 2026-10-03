@@ -28,3 +28,7 @@
 - [x] Remove the forest opening so the invitation appears immediately.
 - [x] Match the Korean month label to the English label styling.
 - [x] Make the final message photo full-width and keep the bottom handwriting visible.
+- [x] Show the complete wedding date in Korean beneath the English month.
+- [x] Correct the groom's parents and change eldest son to second son.
+- [x] Recut and enlarge the second handwritten note from the original upload.
+- [x] Add translucent neutral tape to each polaroid print.
