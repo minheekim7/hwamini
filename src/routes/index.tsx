@@ -31,7 +31,7 @@ import finalMessagePhoto from "@/assets/wedding/final-message-photo.jpeg.asset.j
 import handwritingLine01 from "@/assets/handwriting/line-01.png";
 import handwritingLine02 from "@/assets/handwriting/line-02.png";
 import weddingMusic from "@/assets/audio/Dear.mp4.asset.json";
-import venueMap from "@/assets/maps/herium-original-map.png.asset.json";
+import venueMap from "@/assets/maps/herium-updated-map.png.asset.json";
 
 const WEDDING_DATE = new Date("2027-02-21T14:00:00+09:00");
 const WEDDING_TIME_LABEL = "2:00 PM";
@@ -98,8 +98,8 @@ function VenueMap() {
     <img
       src={venueMap.url}
       alt="더샵 센트럴스타 헤리움웨딩 약도 — 원본 도로와 주변 건물, 전포역 및 범내골역 출구 표시"
-      width={719}
-      height={495}
+      width={1206}
+      height={757}
       className="h-auto w-full object-contain"
     />
   );
