@@ -31,6 +31,7 @@ import finalMessagePhoto from "@/assets/wedding/final-message-photo.jpeg.asset.j
 import handwritingLine01 from "@/assets/handwriting/line-01.png";
 import handwritingLine02 from "@/assets/handwriting/line-02.png";
 import weddingMusic from "@/assets/audio/Dear.mp4.asset.json";
+import venueMap from "@/assets/maps/herium-original-map.png.asset.json";
 
 const WEDDING_DATE = new Date("2027-02-21T14:00:00+09:00");
 const WEDDING_TIME_LABEL = "2:00 PM";
@@ -94,51 +95,13 @@ function ImageSlot({ src, label, className = "aspect-[4/5]" }: { src: string; la
 
 function VenueMap() {
   return (
-    <svg viewBox="0 0 720 520" role="img" aria-labelledby="venue-map-title venue-map-description" className="h-auto w-full text-foreground">
-      <title id="venue-map-title">서면 헤리움 약도</title>
-      <desc id="venue-map-description">전포역 1번·3번 출구와 범내골역 8번 출구에서 서면 헤리움까지 찾아오는 길</desc>
-      <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
-        <path d="M34 77L92 150L147 210L205 214L205 52" />
-        <path d="M225 50L225 177L336 178L336 50M351 50L351 177L467 177L467 47" />
-        <path d="M224 230L476 231L530 273L681 273" />
-        <path d="M224 230L224 463M349 232L349 463" />
-        <path d="M474 50L474 238L520 291L680 469" />
-        <path d="M496 48L496 225L553 276L696 276" />
-        <path d="M232 463L520 276" />
-        <path d="M251 466L537 295L680 474" />
-        <path d="M242 103H327M242 158H327M365 103H455M365 158H455" />
-        <path d="M365 250L365 344L407 383L494 383" />
-        <path d="M365 408H529" />
-      </g>
-      <g fill="none" stroke="var(--color-foreground)" strokeLinecap="round" strokeWidth="1" opacity=".24" transform="translate(1.5 1)">
-        <path d="M34 77L92 150L147 210L205 214L205 52M225 50L225 177L336 178L336 50M351 50L351 177L467 177L467 47" />
-        <path d="M224 230L476 231L530 273L681 273M224 230L224 463M349 232L349 463M474 50L474 238L520 291L680 469" />
-      </g>
-      <g fill="none" stroke="var(--color-primary)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="6" opacity=".58">
-        <path d="M488 82L488 230L526 275L247 450L218 450L218 286" />
-        <path d="M218 286L218 250L349 250L349 195" />
-      </g>
-      <g fill="var(--color-background)" stroke="var(--color-primary)" strokeWidth="5">
-        <circle cx="488" cy="82" r="15" /><circle cx="488" cy="120" r="15" /><circle cx="218" cy="378" r="17" />
-      </g>
-      <g fill="currentColor" fontFamily="var(--font-sans)" fontSize="13" textAnchor="middle">
-        <text x="488" y="87">3</text><text x="488" y="125">1</text><text x="218" y="383">8</text>
-        <text x="563" y="91" fontSize="17" fontWeight="600">전포역 (2호선)</text>
-        <text x="145" y="373" fontSize="17" fontWeight="600">범내골역</text><text x="145" y="395" fontSize="13">(1호선)</text>
-        <text x="281" y="83">한국전력공사</text><text x="405" y="82">경남공업고등학교</text>
-        <text x="281" y="144">교보생명</text><text x="414" y="325">지오플레이스</text>
-        <text x="288" y="437" transform="rotate(-90 288 437)">동천</text>
-      </g>
-      <g fill="var(--color-primary)" fontFamily="var(--font-sans)" textAnchor="middle">
-        <path d="M343 183l10 11h-20z" />
-        <text x="350" y="196" fontSize="19" fontWeight="600">더샵 센트럴스타</text>
-        <text x="350" y="220" fontSize="22" fontWeight="700">헤리움웨딩홀</text>
-        <text x="350" y="240" fontSize="13">E동 2층</text>
-      </g>
-      <g fill="currentColor" fontFamily="var(--font-sans)" fontSize="15" fontWeight="600">
-        <text x="45" y="496">← 부암역 방향</text><text x="560" y="496">문현역 방향 →</text>
-      </g>
-    </svg>
+    <img
+      src={venueMap.url}
+      alt="더샵 센트럴스타 헤리움웨딩 약도 — 원본 도로와 주변 건물, 전포역 및 범내골역 출구 표시"
+      width={719}
+      height={495}
+      className="h-auto w-full object-contain"
+    />
   );
 }
 
