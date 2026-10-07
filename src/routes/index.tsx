@@ -265,9 +265,9 @@ function FinalMessage() {
       <div className="final-message relative aspect-[3/4] w-full overflow-hidden bg-paper">
         <img src={finalMessagePhoto.url} alt="나란히 앉아 손을 맞잡은 정강화와 김민희" className="h-full w-full object-cover opacity-55" />
         <div className="absolute inset-0 bg-wash" />
-         <img src={handwritingLine01} alt="민희와 행복하게 잘 살겠습니다! 아들" className="absolute left-[4%] top-[16%] z-10 w-[91%] -rotate-2 object-contain" />
-         <span className="absolute right-[9%] top-[30%] z-10 rotate-[-4deg] text-base font-medium text-primary">-강화</span>
-         <img src={handwritingLine02} alt="사랑도 감사도 매일매일 간직하겠습니다. - 민희 -" className="absolute bottom-[10%] left-[5%] z-10 w-[90%] rotate-2 object-contain" />
+         <img src={handwritingLine01} alt="민희와 행복하게 잘 살겠습니다! 아들" className="absolute left-[4%] top-[26%] z-10 w-[91%] -rotate-2 object-contain" />
+         <span className="absolute right-[9%] top-[40%] z-10 rotate-[-4deg] text-base font-medium text-primary">-강화</span>
+         <img src={handwritingLine02} alt="사랑도 감사도 매일매일 간직하겠습니다. - 민희 -" className="absolute bottom-[24%] left-[5%] z-10 w-[90%] rotate-2 object-contain" />
       </div>
     </section>
   );
