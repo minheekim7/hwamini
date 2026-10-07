@@ -267,8 +267,7 @@ function FinalMessage() {
         <div className="absolute inset-0 bg-wash" />
          <img src={handwritingLine01} alt="민희와 행복하게 잘 살겠습니다! 아들" className="absolute left-[4%] top-[16%] z-10 w-[91%] -rotate-2 object-contain" />
          <span className="absolute right-[9%] top-[30%] z-10 rotate-[-4deg] text-base font-medium text-primary">-강화</span>
-         <img src={handwritingLine02} alt="축하해주셔서 다들 감사합니다." className="absolute bottom-[17%] left-[7%] z-10 w-[86%] rotate-2 object-contain" />
-         <span className="absolute bottom-[9%] right-[10%] z-10 rotate-3 text-base font-medium text-primary">-민희</span>
+         <img src={handwritingLine02} alt="사랑도 감사도 매일매일 간직하겠습니다. - 민희 -" className="absolute bottom-[10%] left-[5%] z-10 w-[90%] rotate-2 object-contain" />
       </div>
     </section>
   );
