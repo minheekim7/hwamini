@@ -175,6 +175,14 @@
 @utility font-typewriter { font-family: var(--font-typewriter); }
 @utility font-script { font-family: var(--font-script); }
 
+.hero-background-name {
+  font-size: 88px;
+}
+
+@media (max-width: 360px) {
+  .hero-background-name { font-size: 76px; }
+}
+
 .film-photo {
   opacity: 0;
   transform: translateY(-115%) scale(1.04);
