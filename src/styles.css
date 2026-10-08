@@ -259,6 +259,5 @@
 @media (prefers-reduced-motion: reduce) {
   .rise, .scroll-bounce, .film-photo-reveal, .film-frame-play, .film-aperture::after { animation: none; }
   .film-photo { opacity: 1; transform: none; }
-  .chiffon-opening { display: none; }
   .hero-background-name span { animation: none; }
 }
