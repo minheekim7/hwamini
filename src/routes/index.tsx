@@ -32,7 +32,6 @@ import handwritingLine01 from "@/assets/handwriting/line-01.png";
 import handwritingLine02 from "@/assets/handwriting/line-02.png";
 import weddingMusic from "@/assets/audio/Dear.mp4.asset.json";
 import venueMap from "@/assets/maps/herium-original-map.png.asset.json";
-import chiffonCurtain from "@/assets/chiffon-curtain.jpg";
 
 const WEDDING_DATE = new Date("2027-02-21T14:00:00+09:00");
 const WEDDING_TIME_LABEL = "2:00 PM";
@@ -249,10 +248,6 @@ function Footer() {
 
 function Invitation() {
   return <main className="relative isolate min-h-screen overflow-hidden bg-background text-foreground antialiased [&_button]:!rounded-none [&_button]:!text-primary [&_button]:!shadow-none [&_button:not(.plain)]:!border [&_button:not(.plain)]:!border-primary [&_button:not(.plain)]:!bg-white/20">
-    <div aria-hidden="true" className="chiffon-opening pointer-events-none fixed inset-0 z-50 overflow-hidden">
-      <img src={chiffonCurtain} alt="" width={768} height={1536} className="chiffon-panel chiffon-panel--left absolute inset-y-0 left-0 h-full w-[51%] object-cover" />
-      <img src={chiffonCurtain} alt="" width={768} height={1536} className="chiffon-panel chiffon-panel--right absolute inset-y-0 right-0 h-full w-[51%] object-cover" />
-    </div>
     <img src="/paper-texture.jpg?v=2" alt="" className="pointer-events-none fixed inset-0 -z-10 h-full w-full object-cover" onError={event => { event.currentTarget.hidden = true; }} /><div className="pointer-events-none fixed inset-0 -z-[5] bg-wash" />
     <div className="relative mx-auto min-h-screen max-w-[480px] overflow-hidden border-x border-primary/10 bg-background/35 shadow-[0_0_60px_color-mix(in_oklab,var(--foreground)_8%,transparent)]">
       <Hero /><InvitationText /><TheDay /><Album /><Location /><Notice /><Account /><FinalMessage /><Footer />
