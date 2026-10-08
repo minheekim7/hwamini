@@ -34,3 +34,5 @@
 - [x] Add translucent neutral tape to each polaroid print.
 - [x] Redraw the uploaded venue map with a transparent, lightly hand-drawn treatment.
 - [x] Add the groom's and bride's signatures beneath their final handwritten notes.
+- [ ] Match opening names to the Korean ink-style reference and reveal them progressively.
+- [ ] Add sheer chiffon curtains opening on entry and verify the sequence.

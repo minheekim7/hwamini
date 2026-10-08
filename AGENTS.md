@@ -10,4 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep the invitation as a single public `/` route with no sign-in; the guestbook is intentionally not shown.
-- Keep all invitation sections inside the public index route and show the invitation immediately without an entry reveal.
+- Keep all invitation sections inside the public index route; the requested chiffon opening is a decorative overlay, not a separate page or entry gate.
