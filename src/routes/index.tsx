@@ -108,6 +108,10 @@ function VenueMap() {
 function Hero() {
   return (
     <section className="relative min-h-[100svh] p-7 sm:p-10">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden font-typewriter text-primary/15">
+        <p className="hero-background-name absolute inset-x-[5%] top-[15%] flex justify-between leading-none"><span>정</span><span>강</span><span>화</span></p>
+        <p className="hero-background-name absolute inset-x-[5%] bottom-[15%] flex justify-between leading-none"><span>김</span><span>민</span><span>희</span></p>
+      </div>
       <div className="relative z-10 flex h-[calc(100svh-3.5rem)] flex-col justify-between font-typewriter">
         <div className="flex justify-between text-[10px] uppercase leading-[1.45] text-primary">
           <p>Save Our<br />Date</p><p className="text-right">Herium<br />Busan</p>
