@@ -69,6 +69,7 @@
   --color-note-5: var(--note-5);
   --color-note-6: var(--note-6);
   --color-white: var(--white);
+  --color-hero-name: var(--hero-name);
   --font-sans: "Rubik", system-ui, sans-serif;
   --font-mono: "Space Mono", ui-monospace, monospace;
   --font-typewriter: "Special Elite", "Courier New", monospace;
@@ -100,6 +101,7 @@
   --ink: oklch(0.255 0.014 55);
   --paper: oklch(0.985 0.008 88);
   --wash: oklch(1 0 0 / 20%);
+  --hero-name: oklch(0.905 0.018 80 / 82%);
   --tape: oklch(0.48 0.009 55 / 74%);
   --white: oklch(1 0 0);
   --note-1: oklch(1 0 0 / 40%);
@@ -180,8 +182,8 @@
 
 .hero-background-name { font-size: 108px; }
 
-.hero-background-name--groom { top: calc(50% - 178px); }
-.hero-background-name--bride { top: calc(50% + 88px); }
+.hero-background-name--groom { top: calc(50% - 206px); }
+.hero-background-name--bride { top: calc(50% + 116px); }
 
 .hero-name-glyph {
   width: 1em;
