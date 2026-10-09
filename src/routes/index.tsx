@@ -114,7 +114,7 @@ function VenueMap() {
 function Hero() {
   return (
     <section className="relative min-h-[100svh] p-7 sm:p-10">
-      <div aria-hidden="true" className="hero-name-layer pointer-events-none absolute inset-0 overflow-hidden text-primary/15">
+      <div aria-hidden="true" className="hero-name-layer pointer-events-none absolute inset-0 overflow-hidden text-hero-name">
         <p className="hero-background-name hero-background-name--groom absolute inset-x-[5%] flex justify-between leading-none">{[groomGlyph0, groomGlyph1, groomGlyph2].map(glyph => <span key={glyph.asset_id} className="hero-name-glyph" style={{ maskImage: `url(${glyph.url})` }} />)}</p>
         <p className="hero-background-name hero-background-name--bride absolute inset-x-[5%] flex justify-between leading-none">{[brideGlyph0, brideGlyph1, brideGlyph2].map(glyph => <span key={glyph.asset_id} className="hero-name-glyph" style={{ maskImage: `url(${glyph.url})` }} />)}</p>
       </div>

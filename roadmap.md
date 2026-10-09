@@ -38,3 +38,4 @@
 - [x] Remove the chiffon curtain opening so the invitation appears immediately.
 - [x] Use the exact name lettering extracted from the Sandollcloud screenshots, as explicitly requested instead of installing a font.
 - [x] Make the Korean background names overlap the English names only slightly.
+- [x] Recolor the Korean background names to a faint warm paper tone and ease the overlap further.
