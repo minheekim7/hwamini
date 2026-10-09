@@ -180,6 +180,9 @@
 
 .hero-background-name { font-size: 108px; }
 
+.hero-background-name--groom { top: calc(50% - 178px); }
+.hero-background-name--bride { top: calc(50% + 88px); }
+
 .hero-background-name span {
   display: block;
   animation: name-writing 1.1s ease-out both;
