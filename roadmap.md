@@ -37,4 +37,4 @@
 - [x] Match opening names to the Korean pen-handwriting reference and reveal them progressively.
 - [x] Remove the chiffon curtain opening so the invitation appears immediately.
 - [ ] Apply the exact Sandollcloud reference font to the opening background names (requires identification and a web-licensed font file).
-- [ ] Make the Korean background names overlap the English names only slightly.
+- [x] Make the Korean background names overlap the English names only slightly.
