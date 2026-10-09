@@ -32,6 +32,12 @@ import handwritingLine01 from "@/assets/handwriting/line-01.png";
 import handwritingLine02 from "@/assets/handwriting/line-02.png";
 import weddingMusic from "@/assets/audio/Dear.mp4.asset.json";
 import venueMap from "@/assets/maps/herium-original-map.png.asset.json";
+import groomGlyph0 from "@/assets/names/groom-0.png.asset.json";
+import groomGlyph1 from "@/assets/names/groom-1.png.asset.json";
+import groomGlyph2 from "@/assets/names/groom-2.png.asset.json";
+import brideGlyph0 from "@/assets/names/bride-0.png.asset.json";
+import brideGlyph1 from "@/assets/names/bride-1.png.asset.json";
+import brideGlyph2 from "@/assets/names/bride-2.png.asset.json";
 
 const WEDDING_DATE = new Date("2027-02-21T14:00:00+09:00");
 const WEDDING_TIME_LABEL = "2:00 PM";
@@ -109,8 +115,8 @@ function Hero() {
   return (
     <section className="relative min-h-[100svh] p-7 sm:p-10">
       <div aria-hidden="true" className="hero-name-layer pointer-events-none absolute inset-0 overflow-hidden text-primary/15">
-        <p className="hero-background-name hero-background-name--groom absolute inset-x-[5%] flex justify-between leading-none"><span>정</span><span>강</span><span>화</span></p>
-        <p className="hero-background-name hero-background-name--bride absolute inset-x-[5%] flex justify-between leading-none"><span>김</span><span>민</span><span>희</span></p>
+        <p className="hero-background-name hero-background-name--groom absolute inset-x-[5%] flex justify-between leading-none">{[groomGlyph0, groomGlyph1, groomGlyph2].map(glyph => <span key={glyph.asset_id} className="hero-name-glyph" style={{ maskImage: `url(${glyph.url})` }} />)}</p>
+        <p className="hero-background-name hero-background-name--bride absolute inset-x-[5%] flex justify-between leading-none">{[brideGlyph0, brideGlyph1, brideGlyph2].map(glyph => <span key={glyph.asset_id} className="hero-name-glyph" style={{ maskImage: `url(${glyph.url})` }} />)}</p>
       </div>
       <div className="relative z-10 flex h-[calc(100svh-3.5rem)] flex-col justify-between font-typewriter">
         <div className="flex justify-between text-[10px] uppercase leading-[1.45] text-primary">

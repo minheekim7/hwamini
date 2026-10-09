@@ -36,5 +36,5 @@
 - [x] Add the groom's and bride's signatures beneath their final handwritten notes.
 - [x] Match opening names to the Korean pen-handwriting reference and reveal them progressively.
 - [x] Remove the chiffon curtain opening so the invitation appears immediately.
-- [ ] Apply the exact Sandollcloud reference font to the opening background names (requires identification and a web-licensed font file).
+- [x] Use the exact name lettering extracted from the Sandollcloud screenshots, as explicitly requested instead of installing a font.
 - [x] Make the Korean background names overlap the English names only slightly.

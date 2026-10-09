@@ -11,3 +11,4 @@
 
 - Keep the invitation as a single public `/` route with no sign-in; the guestbook is intentionally not shown.
 - Keep all invitation sections inside the public index route and show the invitation immediately without an entry overlay.
+- Render screenshot-extracted opening name glyphs with CSS masks so semantic theme colors apply without modifying their original shapes.
