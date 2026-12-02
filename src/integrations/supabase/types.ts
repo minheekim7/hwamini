@@ -22,6 +22,7 @@ export type Database = {
           created_at: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           author: string
           color_index: number
