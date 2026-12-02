@@ -39,6 +39,9 @@ import groomGlyph2 from "@/assets/names/groom-2.png.asset.json";
 import brideGlyph0 from "@/assets/names/bride-0.png.asset.json";
 import brideGlyph1 from "@/assets/names/bride-1.png.asset.json";
 import brideGlyph2 from "@/assets/names/bride-2.png.asset.json";
+import directionsLabel from "@/assets/names/directions-label.png.asset.json";
+import venueNameLabel from "@/assets/names/venue-name-label.png.asset.json";
+import type { CarouselApi } from "@/components/ui/carousel";
 
 const WEDDING_DATE = new Date("2027-02-21T14:00:00+09:00");
 const WEDDING_TIME_LABEL = "2:00 PM";
@@ -208,17 +211,33 @@ function TheDay() {
   );
 }
 
+function AlbumViewer({ start, onClose }: { start: number | null; onClose: () => void }) {
+  const [api, setApi] = useState<CarouselApi>();
+  const [current, setCurrent] = useState(0);
+  useEffect(() => {
+    if (!api) return;
+    const sync = () => setCurrent(api.selectedScrollSnap());
+    sync(); api.on("select", sync);
+    return () => { api.off("select", sync); };
+  }, [api]);
+  const total = IMAGE_SLOTS.gallery.length;
+  return <Dialog open={start !== null} onOpenChange={v => { if (!v) onClose(); }}><DialogContent className="max-w-[440px] border-0 bg-transparent p-2 shadow-none"><DialogTitle className="sr-only">사진 크게 보기</DialogTitle>
+    {start !== null && <div className="relative"><Carousel setApi={setApi} opts={{ startIndex: start, loop: false }}><CarouselContent>{IMAGE_SLOTS.gallery.map((src, i) => <CarouselItem key={src} className="grid place-items-center"><img src={src} alt={`앨범 사진 ${i + 1}`} draggable={false} className="max-h-[85svh] w-full touch-pan-y select-none object-contain" /></CarouselItem>)}</CarouselContent></Carousel>
+    <p className="pointer-events-none absolute bottom-2 right-3 font-typewriter text-xs text-white [text-shadow:0_1px_3px_rgb(0_0_0/60%)]">{current + 1} / {total}</p></div>}
+  </DialogContent></Dialog>;
+}
+
 function Album() {
   const rotations = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2"];
-  const [open, setOpen] = useState<string | null>(null);
+  const [open, setOpen] = useState<number | null>(null);
   return <section className="overflow-hidden py-12"><div className="px-7"><SectionTitle title="album" /></div>
-    <Dialog open={open !== null} onOpenChange={v => { if (!v) setOpen(null); }}><DialogContent className="max-w-[440px] border-0 bg-transparent p-2 shadow-none"><DialogTitle className="sr-only">사진 크게 보기</DialogTitle>{open && <img src={open} alt="크게 보기" draggable={false} className="max-h-[85svh] w-full touch-none select-none object-contain" />}</DialogContent></Dialog><Carousel opts={{ align: "start", loop: false }}><CarouselContent className="ml-1 py-5">{IMAGE_SLOTS.gallery.map((src, i) => <CarouselItem key={src} className="basis-[82%] pl-5"><figure className={cn("polaroid-frame", rotations[i % rotations.length], i % 2 === 1 && "mt-7")}><button type="button" className="plain block w-full cursor-zoom-in" onClick={() => setOpen(src)} aria-label={`앨범 사진 ${i + 1} 크게 보기`}><ImageSlot src={src} label={`앨범 사진 ${i + 1}`} className="aspect-[4/5]" /></button><figcaption className="mt-4 flex items-center justify-between font-typewriter text-[9px] text-primary/65"><span>G &amp; M</span><span>{String(i + 1).padStart(2, "0")}</span></figcaption></figure></CarouselItem>)}</CarouselContent></Carousel></section>;
+    <AlbumViewer start={open} onClose={() => setOpen(null)} /><Carousel opts={{ align: "start", loop: false }}><CarouselContent className="ml-1 py-5">{IMAGE_SLOTS.gallery.map((src, i) => <CarouselItem key={src} className="basis-[82%] pl-5"><figure className={cn("polaroid-frame", rotations[i % rotations.length], i % 2 === 1 && "mt-7")}><button type="button" className="plain block w-full cursor-zoom-in" onClick={() => setOpen(i)} aria-label={`앨범 사진 ${i + 1} 크게 보기`}><ImageSlot src={src} label={`앨범 사진 ${i + 1}`} className="aspect-[4/5]" /></button><figcaption className="mt-4 flex items-center justify-between font-typewriter text-[9px] text-primary/65"><span>G &amp; M</span><span>{String(i + 1).padStart(2, "0")}</span></figcaption></figure></CarouselItem>)}</CarouselContent></Carousel></section>;
 }
 
 function Location() {
-  return <section className="px-7 pb-24"><SectionTitle title="location" /><p className="-mt-4 mb-6 text-center text-2xl text-primary" style={{ fontFamily: "var(--font-brush)" }}>오시는 길</p>
+  return <section className="px-7 pb-24"><SectionTitle title="location" /><p className="-mt-4 mb-6 flex justify-center text-primary"><span role="img" aria-label="오시는 길" className="block h-6 aspect-[162/57] bg-current" style={{ maskImage: `url(${directionsLabel.url})`, maskSize: "contain", maskRepeat: "no-repeat", maskPosition: "center" }} /></p>
     {MAP_EMBED_URL ? <div className="aspect-[16/10] w-full overflow-hidden border border-primary/20"><iframe src={MAP_EMBED_URL} title="예식장 약도" loading="lazy" allowFullScreen className="h-full w-full touch-pan-x touch-pan-y" style={{ border: 0 }} /></div> : <VenueMap />}
-    <div className="mt-5"><p className="font-medium">서면 헤리움</p><p className="mt-1 text-xs leading-5 text-muted-foreground">부산 부산진구 중앙대로666번길 50</p></div>
+    <div className="mt-5"><p role="img" aria-label="서면 헤리움웨딩홀" className="block h-5 aspect-[354/62] bg-foreground" style={{ maskImage: `url(${venueNameLabel.url})`, maskSize: "contain", maskRepeat: "no-repeat", maskPosition: "left center" }} /><p className="mt-1 text-xs leading-5 text-muted-foreground">부산 부산진구 중앙대로666번길 50</p></div>
     <div className="mt-5 grid grid-cols-3 gap-2 [&_button]:px-1 [&_button]:text-xs"><Button type="button" onClick={() => window.open(KAKAO_MAP_URL, "_blank", "noopener,noreferrer")}><MapPin />카카오 길찾기</Button><Button type="button" onClick={() => window.open(NAVER_MAP_URL, "_blank", "noopener,noreferrer")}><MapPin />네이버 길찾기</Button><Button type="button" onClick={() => window.open(TMAP_URL, "_blank", "noopener,noreferrer")}><MapPin />TMAP 길찾기</Button></div>
     <div className="mt-6 space-y-2 border-t border-border pt-5 text-xs leading-5">
       <div className="grid grid-cols-[4.5rem_1fr] gap-3"><span className="font-mono text-primary">PARKING</span><p>건물 내 지하주차장 이용 / 하객 3시간 가능</p></div>
