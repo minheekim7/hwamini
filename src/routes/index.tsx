@@ -16,6 +16,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
 import { cn } from "@/lib/utils";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { getRequestOrigin } from "@/lib/origin.functions";
 import ogImage from "@/assets/og-image.jpg.asset.json";
 import heroPhoto from "@/assets/wedding/hero-jeong-minhee.jpeg.asset.json";
@@ -58,6 +59,7 @@ const PHOTOS_READY = true;
 const MAP_EMBED_URL = "";
 const KAKAO_MAP_URL = "https://kko.to/VgFo2pUNia";
 const NAVER_MAP_URL = "https://naver.me/52a5YRdB";
+const TMAP_URL = "https://tmap.life/4215b7fb";
 
 export const Route = createFileRoute("/")({
   loader: async () => ({ origin: await getRequestOrigin() }),
@@ -190,10 +192,10 @@ function TheDay() {
   const days = Array.from({ length: 28 }, (_, index) => index + 1);
   return (
     <section className="bg-white/75 px-7 py-12"><SectionTitle title="the day" /><div className="mx-auto w-[88%] font-typewriter">
-      <p className="text-center text-xs">FEBRUARY 2027</p>
-      <p className="mt-2 text-center text-xs">2027년 2월 21일</p>
-      <p className="mt-3 text-center text-sm text-primary">{WEDDING_TIME_LABEL}</p>
-      <div className="mt-8 grid grid-cols-7 gap-y-2 text-center text-[10px]">
+      <p className="text-center text-sm">FEBRUARY 2027</p>
+      <p className="mt-2 text-center text-sm">2027년 2월 21일</p>
+      <p className="mt-3 text-center text-base text-primary">{WEDDING_TIME_LABEL}</p>
+      <div className="mt-8 grid grid-cols-7 gap-y-2 text-center text-xs">
         {["S","M","T","W","T","F","S"].map((day, i) => <span key={`${day}-${i}`} className="text-muted-foreground">{day}</span>)}
         {Array.from({ length: 1 }, (_, i) => <span key={`empty-${i}`} />)}
         {days.map(day => <span key={day} className={cn("relative grid h-8 place-items-center", day === 21 && "font-bold text-primary")}>
@@ -201,21 +203,23 @@ function TheDay() {
           <span className="relative z-10">{day}</span>
         </span>)}
       </div>
-      <div className="mt-6 grid grid-cols-4 gap-2 text-center">{["DAY","HOUR","MIN","SEC"].map((label, i) => <div key={label}><p className="text-lg text-primary">{String(values[i]).padStart(2,"0")}</p><p className="text-[8px] text-muted-foreground">{label}</p></div>)}</div>
+      <div className="mt-6 grid grid-cols-4 gap-2 text-center">{["DAY","HOUR","MIN","SEC"].map((label, i) => <div key={label}><p className="text-xl text-primary">{String(values[i]).padStart(2,"0")}</p><p className="text-[10px] text-muted-foreground">{label}</p></div>)}</div>
     </div></section>
   );
 }
 
 function Album() {
   const rotations = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2"];
-  return <section className="overflow-hidden py-12"><div className="px-7"><SectionTitle title="album" /></div><Carousel opts={{ align: "start", loop: false }}><CarouselContent className="ml-1 py-5">{IMAGE_SLOTS.gallery.map((src, i) => <CarouselItem key={src} className="basis-[82%] pl-5"><figure className={cn("polaroid-frame", rotations[i % rotations.length], i % 2 === 1 && "mt-7")}><ImageSlot src={src} label={`앨범 사진 ${i + 1}`} className="aspect-[4/5]" /><figcaption className="mt-4 flex items-center justify-between font-typewriter text-[9px] text-primary/65"><span>G &amp; M</span><span>{String(i + 1).padStart(2, "0")}</span></figcaption></figure></CarouselItem>)}</CarouselContent></Carousel></section>;
+  const [open, setOpen] = useState<string | null>(null);
+  return <section className="overflow-hidden py-12"><div className="px-7"><SectionTitle title="album" /></div>
+    <Dialog open={open !== null} onOpenChange={v => { if (!v) setOpen(null); }}><DialogContent className="max-w-[440px] border-0 bg-transparent p-2 shadow-none"><DialogTitle className="sr-only">사진 크게 보기</DialogTitle>{open && <img src={open} alt="크게 보기" draggable={false} className="max-h-[85svh] w-full touch-none select-none object-contain" />}</DialogContent></Dialog><Carousel opts={{ align: "start", loop: false }}><CarouselContent className="ml-1 py-5">{IMAGE_SLOTS.gallery.map((src, i) => <CarouselItem key={src} className="basis-[82%] pl-5"><figure className={cn("polaroid-frame", rotations[i % rotations.length], i % 2 === 1 && "mt-7")}><button type="button" className="plain block w-full cursor-zoom-in" onClick={() => setOpen(src)} aria-label={`앨범 사진 ${i + 1} 크게 보기`}><ImageSlot src={src} label={`앨범 사진 ${i + 1}`} className="aspect-[4/5]" /></button><figcaption className="mt-4 flex items-center justify-between font-typewriter text-[9px] text-primary/65"><span>G &amp; M</span><span>{String(i + 1).padStart(2, "0")}</span></figcaption></figure></CarouselItem>)}</CarouselContent></Carousel></section>;
 }
 
 function Location() {
-  return <section className="px-7 pb-24"><SectionTitle title="location" />
+  return <section className="px-7 pb-24"><SectionTitle title="location" /><p className="-mt-4 mb-6 text-center text-2xl text-primary" style={{ fontFamily: "var(--font-brush)" }}>오시는 길</p>
     {MAP_EMBED_URL ? <div className="aspect-[16/10] w-full overflow-hidden border border-primary/20"><iframe src={MAP_EMBED_URL} title="예식장 약도" loading="lazy" allowFullScreen className="h-full w-full touch-pan-x touch-pan-y" style={{ border: 0 }} /></div> : <VenueMap />}
     <div className="mt-5"><p className="font-medium">서면 헤리움</p><p className="mt-1 text-xs leading-5 text-muted-foreground">부산 부산진구 중앙대로666번길 50</p></div>
-    <div className="mt-5 grid grid-cols-2 gap-2"><Button type="button" onClick={() => window.open(KAKAO_MAP_URL, "_blank", "noopener,noreferrer")}><MapPin />카카오 길찾기</Button><Button type="button" onClick={() => window.open(NAVER_MAP_URL, "_blank", "noopener,noreferrer")}><MapPin />네이버 길찾기</Button></div>
+    <div className="mt-5 grid grid-cols-3 gap-2 [&_button]:px-1 [&_button]:text-xs"><Button type="button" onClick={() => window.open(KAKAO_MAP_URL, "_blank", "noopener,noreferrer")}><MapPin />카카오 길찾기</Button><Button type="button" onClick={() => window.open(NAVER_MAP_URL, "_blank", "noopener,noreferrer")}><MapPin />네이버 길찾기</Button><Button type="button" onClick={() => window.open(TMAP_URL, "_blank", "noopener,noreferrer")}><MapPin />TMAP 길찾기</Button></div>
     <div className="mt-6 space-y-2 border-t border-border pt-5 text-xs leading-5">
       <div className="grid grid-cols-[4.5rem_1fr] gap-3"><span className="font-mono text-primary">PARKING</span><p>건물 내 지하주차장 이용 / 하객 3시간 가능</p></div>
       <div className="grid grid-cols-[4.5rem_1fr] gap-3"><span className="font-mono text-primary">SUBWAY</span><div><p>1호선 범내골역 8번 출구에서 도보 5분</p><p>2호선 전포역 1·3번 출구에서 도보 7분</p></div></div>
