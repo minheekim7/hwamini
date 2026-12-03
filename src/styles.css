@@ -101,7 +101,7 @@
   --ink: oklch(0.255 0.014 55);
   --paper: oklch(0.985 0.008 88);
   --wash: oklch(1 0 0 / 20%);
-  --hero-name: oklch(0.875 0.026 78 / 92%);
+  --hero-name: oklch(0.865 0.026 78 / 94%);
   --tape: oklch(0.48 0.009 55 / 74%);
   --white: oklch(1 0 0);
   --note-1: oklch(1 0 0 / 40%);
@@ -282,8 +282,8 @@
   height: 1.7rem;
   left: 50%;
   position: absolute;
-  top: -.75rem;
-  transform: translateX(-50%) rotate(-3deg);
+  top: 0;
+  transform: translateX(-50%) translateY(-30%) rotate(-3deg);
   width: 27%;
   z-index: 2;
 }

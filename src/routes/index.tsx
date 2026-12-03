@@ -30,7 +30,7 @@ import galleryPhoto07 from "@/assets/wedding/gallery-07.jpeg.asset.json";
 import galleryPhoto08 from "@/assets/wedding/gallery-08.jpeg.asset.json";
 import finalMessagePhoto from "@/assets/wedding/final-message-photo.jpeg.asset.json";
 import groomMessage from "@/assets/handwriting/groom-message.png.asset.json";
-import brideMessage from "@/assets/handwriting/bride-message.png.asset.json";
+import brideMessage from "@/assets/handwriting/bride-message-no-signature.png.asset.json";
 import weddingMusic from "@/assets/audio/Dear.mp4.asset.json";
 import venueMap from "@/assets/maps/herium-original-map.png.asset.json";
 import groomGlyph0 from "@/assets/names/groom-0.png.asset.json";
@@ -174,7 +174,7 @@ function InvitationText() {
         {playing ? <Pause className="size-5 opacity-50" /> : <Play className="size-5 fill-current" />}
       </Button>
       <img src="/asterisk.png?v=2" alt="" className="mx-auto h-8 w-8 object-contain" />
-      <div className="mt-7 text-sm"><p><span className="text-muted-foreground">정태호 · 최미영의 차남</span> 정강화</p><p className="mt-2"><span className="text-muted-foreground">김대중 · 김정화의 장녀</span> 김민희</p></div>
+      <div className="mt-7 text-sm"><p><span className="text-muted-foreground">정태호 · 최미영의 아들</span> 정강화</p><p className="mt-2"><span className="text-muted-foreground">김대중 · 김정화의 딸</span> 김민희</p></div>
       <div className="mx-auto mt-12 max-w-xs break-keep text-[14px] leading-7 text-foreground/85">
         <p className="pt-3">함께 숨 쉬는 매 순간이 삶의 이유가 되고,<br />서로를 꼭 안아줄 때 가장 깊은 평화를 느낍니다.</p>
         <p className="pt-7">서로에게 가장 완벽한 안식처가 되어줄 두 사람이<br />평생을 함께 걸어가고자 합니다.</p>
@@ -240,10 +240,10 @@ function Album() {
 function Location() {
   return <section className="px-7 pb-24"><SectionTitle title="location" /><p className="-mt-4 mb-6 flex justify-center text-primary"><span role="img" aria-label="오시는 길" className="block h-6 aspect-[162/57] bg-current" style={{ maskImage: `url(${directionsLabel.url})`, maskSize: "contain", maskRepeat: "no-repeat", maskPosition: "center" }} /></p>
     {MAP_EMBED_URL ? <div className="aspect-[16/10] w-full overflow-hidden border border-primary/20"><iframe src={MAP_EMBED_URL} title="예식장 약도" loading="lazy" allowFullScreen className="h-full w-full touch-pan-x touch-pan-y" style={{ border: 0 }} /></div> : <VenueMap />}
-    <div className="mt-7 flex flex-col items-center text-center"><p role="img" aria-label="서면 헤리움웨딩홀" className="block h-8 w-full bg-foreground" style={{ maskImage: `url(${venueNameLabel.url})`, maskSize: "contain", maskRepeat: "no-repeat", maskPosition: "center" }} /><p role="img" aria-label="부산 부산진구 중앙대로666번길 50" className="mt-3 block h-6 w-full bg-foreground" style={{ maskImage: `url(${addressLabel.url})`, maskSize: "contain", maskRepeat: "no-repeat", maskPosition: "center" }} /><button type="button" className="plain mt-3 inline-flex items-center gap-1.5 text-xs text-primary" onClick={async () => { await navigator.clipboard.writeText("부산 부산진구 중앙대로666번길 50"); toast("주소를 복사했어요."); }}><Copy className="size-3.5" />주소 복사</button></div>
+    <div className="mt-7 flex flex-col items-center text-center"><p role="img" aria-label="서면 헤리움웨딩홀" className="block h-[1.875rem] w-full bg-foreground" style={{ maskImage: `url(${venueNameLabel.url})`, maskSize: "contain", maskRepeat: "no-repeat", maskPosition: "center" }} /><p role="img" aria-label="부산 부산진구 중앙대로666번길 50" className="mt-3 block h-[1.375rem] w-full bg-foreground" style={{ maskImage: `url(${addressLabel.url})`, maskSize: "contain", maskRepeat: "no-repeat", maskPosition: "center" }} /><button type="button" className="plain mt-3 inline-flex items-center gap-1.5 text-xs text-primary" onClick={async () => { await navigator.clipboard.writeText("부산 부산진구 중앙대로666번길 50"); toast("주소를 복사했어요."); }}><Copy className="size-3.5" />주소 복사</button></div>
     <div className="mt-5 grid grid-cols-3 gap-2 [&_button]:px-1 [&_button]:text-xs"><Button type="button" onClick={() => window.open(KAKAO_MAP_URL, "_blank", "noopener,noreferrer")}><MapPin />카카오 길찾기</Button><Button type="button" onClick={() => window.open(NAVER_MAP_URL, "_blank", "noopener,noreferrer")}><MapPin />네이버 길찾기</Button><Button type="button" onClick={() => window.open(TMAP_URL, "_blank", "noopener,noreferrer")}><MapPin />TMAP 길찾기</Button></div>
     <div className="mt-6 space-y-2 border-t border-border pt-5 text-xs leading-5">
-      <div className="grid grid-cols-[4.5rem_1fr] gap-3"><span className="font-mono text-primary">PARKING</span><p>건물 내 지하주차장 이용 / 하객 3시간 가능</p></div>
+      <div className="grid grid-cols-[4.5rem_1fr] gap-3"><span className="font-mono text-primary">PARKING</span><p>건물 내 지하주차장 이용 / 하객 2시간 가능</p></div>
       <div className="grid grid-cols-[4.5rem_1fr] gap-3"><span className="font-mono text-primary">SUBWAY</span><div><p>1호선 범내골역 8번 출구에서 도보 5분</p><p>2호선 전포역 1·3번 출구에서 도보 7분</p></div></div>
     </div>
   </section>;
@@ -266,8 +266,10 @@ function FinalMessage() {
           <img src={finalMessagePhoto.url} alt="나란히 앉아 손을 맞잡은 정강화와 김민희" className="h-full w-full object-cover object-top opacity-55" />
           <div className="absolute inset-0 bg-wash" />
         </div>
-        <img src={groomMessage.url} alt="민희를 만난 건 제 삶의 가장 큰 행운입니다." className="absolute left-[5%] top-[24%] z-10 w-[90%] -rotate-1 object-contain" />
-        <img src={brideMessage.url} alt="강화와 함께 사랑도 행복도 매일매일 강화하겠습니다! - 민희 -" className="absolute bottom-[12%] left-[6%] z-10 w-[88%] rotate-1 object-contain" />
+        <div className="absolute inset-x-0 top-[31%] z-10 flex flex-col items-center gap-3">
+          <img src={groomMessage.url} alt="민희를 만난 건 제 삶의 가장 큰 행운입니다." className="w-[86%] -rotate-1 object-contain" />
+          <img src={brideMessage.url} alt="강화와 함께 사랑도 행복도 매일매일 강화하겠습니다!" className="w-[84%] rotate-1 object-contain" />
+        </div>
       </div>
     </section>
   );

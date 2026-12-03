@@ -43,3 +43,7 @@
 - [x] Replace both final handwritten notes with the new uploads, keep their brown ink, and crop the photo's bottom tenth.
 - [x] Add a polaroid-style reveal and photo-develop effect to the swipeable album viewer.
 - [x] Verify the updated location, final message, and album interactions on mobile.
+- [ ] Keep every enlarged polaroid's tape fully visible in one consistent position.
+- [ ] Simplify family relationships to son and daughter, and change parking support to two hours.
+- [ ] Remove the bride's signature, tighten and slightly reduce both final messages, and slightly reduce venue text.
+- [ ] Darken the opening background names slightly and verify all changes on mobile.
