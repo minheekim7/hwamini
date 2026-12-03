@@ -270,8 +270,40 @@
   box-shadow: 0 18px 36px color-mix(in oklab, var(--color-foreground) 12%, transparent);
 }
 
+.album-viewer-print {
+  box-shadow: 0 20px 50px color-mix(in oklab, var(--color-foreground) 25%, transparent);
+  transform-origin: 50% 100%;
+}
+
+.album-viewer-print::before {
+  background: var(--tape);
+  clip-path: polygon(0 7%, 100% 0, 98% 32%, 100% 73%, 97% 95%, 2% 100%, 0 69%, 2% 36%);
+  content: "";
+  height: 1.7rem;
+  left: 50%;
+  position: absolute;
+  top: -.75rem;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 27%;
+  z-index: 2;
+}
+
+.album-viewer-print--active { animation: album-print-arrive 650ms cubic-bezier(.2,.78,.2,1) both; }
+.album-viewer-photo--active { animation: album-photo-develop 1.15s ease-out .28s both; }
+
+@keyframes album-print-arrive {
+  0% { opacity: 0; transform: translateY(48px) rotate(-4deg) scale(.94); }
+  65% { opacity: 1; transform: translateY(-4px) rotate(1deg) scale(1.01); }
+  100% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+}
+
+@keyframes album-photo-develop {
+  0%, 15% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .rise, .scroll-bounce, .film-photo-reveal, .film-frame-play, .film-aperture::after { animation: none; }
+  .rise, .scroll-bounce, .film-photo-reveal, .film-frame-play, .film-aperture::after, .album-viewer-print--active, .album-viewer-photo--active { animation: none; }
   .film-photo { opacity: 1; transform: none; }
   .hero-background-name span { animation: none; }
 }

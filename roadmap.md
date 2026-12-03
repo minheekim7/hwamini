@@ -39,3 +39,7 @@
 - [x] Use the exact name lettering extracted from the Sandollcloud screenshots, as explicitly requested instead of installing a font.
 - [x] Make the Korean background names overlap the English names only slightly.
 - [x] Recolor the Korean background names to a faint warm paper tone and ease the overlap further.
+- [x] Replace the typed address with the uploaded lettering and improve venue-name/address legibility.
+- [x] Replace both final handwritten notes with the new uploads, keep their brown ink, and crop the photo's bottom tenth.
+- [x] Add a polaroid-style reveal and photo-develop effect to the swipeable album viewer.
+- [x] Verify the updated location, final message, and album interactions on mobile.
