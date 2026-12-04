@@ -87,7 +87,7 @@ export const Route = createFileRoute("/")({
 });
 
 function SectionTitle({ title }: { title: string }) {
-  return <header className="mb-7 text-center"><h2 className="font-typewriter text-2xl lowercase text-foreground">{title}</h2></header>;
+  return <header className="mb-7 text-center"><div aria-hidden="true" className="mx-auto mb-8 flex w-40 items-center gap-3 text-primary/70"><span className="h-px flex-1 bg-primary/35" /><span className="text-[11px] leading-none">✤</span><span className="h-px flex-1 bg-primary/35" /></div><h2 className="font-typewriter text-2xl lowercase text-foreground">{title}</h2></header>;
 }
 
 function ImageSlot({ src, label, className = "aspect-[4/5]" }: { src: string; label: string; className?: string }) {
@@ -204,7 +204,7 @@ function TheDay() {
         {["S","M","T","W","T","F","S"].map((day, i) => <span key={`${day}-${i}`} className="text-muted-foreground">{day}</span>)}
         {Array.from({ length: 1 }, (_, i) => <span key={`empty-${i}`} />)}
         {days.map(day => <span key={day} className={cn("relative grid h-8 place-items-center", day === 21 && "font-bold text-primary")}>
-          {day === 21 && <><span aria-hidden="true" className="absolute left-1/2 top-1/2 h-7 w-8 -translate-x-1/2 -translate-y-1/2 rotate-[-7deg] rounded-[48%] border border-primary/80" /><span aria-hidden="true" className="absolute left-1/2 top-1/2 h-[1.65rem] w-[2.1rem] -translate-x-1/2 -translate-y-1/2 rotate-[5deg] rounded-[46%] border border-primary/45" /></>}
+          {day === 21 && <svg aria-hidden="true" viewBox="0 0 40 36" className="absolute left-1/2 top-1/2 h-9 w-10 -translate-x-1/2 -translate-y-[46%] rotate-[-4deg] text-primary" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M20 32.5C14 28 4.5 21.5 3.6 13.2 2.9 7.4 6.8 3.6 11.4 3.8c4 .2 6.6 3 8.4 6.4 1.9-3.6 4.7-6.4 8.9-6.3 4.6.2 8 4.3 7.3 9.7-1 8-10.4 14.6-16 18.9" stroke="currentColor" strokeOpacity=".8" strokeWidth="1.15" /><path d="M19.6 31.2c-5.2-4-13.8-10-14.4-17.6-.4-5 2.8-8.2 6.6-8 3.6.2 5.8 2.8 7.6 6.2 1.8-3.4 4.4-6 8.4-5.8 3.9.2 6.6 3.7 6 8.2-.9 7-9 12.9-14.4 17.2" stroke="currentColor" strokeOpacity=".4" strokeWidth=".75" strokeDasharray="5 1.4 9 1.2" /></svg>}
           <span className="relative z-10">{day}</span>
         </span>)}
       </div>
@@ -251,12 +251,12 @@ function Location() {
 }
 
 function Notice() {
-  return <section className="px-7 pb-24 text-center"><SectionTitle title="notice" /><div className="mx-auto mt-10 flex h-28 flex-col items-center text-primary"><span className="text-3xl leading-none">✤</span><span className="h-20 w-px bg-primary/60" /></div><div className="mx-auto mt-10 max-w-xs break-keep text-[14px] leading-8 text-foreground/85"><p>우리의 새로운 계절이 시작되는 날,<br />소중한 분들과 그 순간을 함께하고 싶습니다.</p><p className="mt-8">바쁜 걸음에도 찾아와 주시는 마음,<br />오래도록 감사히 간직하겠습니다.</p></div></section>;
+  return <section className="px-7 pb-24 text-center"><SectionTitle title="information" /><div className="mx-auto mt-10 flex h-28 flex-col items-center text-primary"><span className="text-3xl leading-none">✤</span><span className="h-20 w-px bg-primary/60" /></div><div className="mx-auto mt-10 max-w-xs break-keep text-[14px] leading-8 text-foreground/85"><p>우리의 새로운 계절이 시작되는 날,<br />소중한 분들과 그 순간을 함께하고 싶습니다.</p><p className="mt-8">바쁜 걸음에도 찾아와 주시는 마음,<br />오래도록 감사히 간직하겠습니다.</p></div></section>;
 }
 
 function Account() {
   const copy = async () => { await navigator.clipboard.writeText("〈은행명〉 〈계좌번호〉"); toast("계좌번호를 복사했어요."); };
-  return <section className="px-7 pb-24"><SectionTitle title="account" /><p className="-mt-4 mb-6 flex justify-center text-primary"><span role="img" aria-label="마음 전하실 곳" className="block h-6 aspect-[833/174] bg-current" style={{ maskImage: `url(${accountLabel.url})`, maskSize: "contain", maskRepeat: "no-repeat", maskPosition: "center" }} /></p><Accordion type="single" collapsible>{["신랑측 계좌번호", "신부측 계좌번호"].map((title, i) => <AccordionItem key={title} value={`account-${i}`} className="border-0"><AccordionTrigger className="px-4">{title}</AccordionTrigger><AccordionContent className="px-4"><div className="flex items-center justify-between gap-6 py-4"><div className="text-xs"><p>〈은행명〉 〈계좌번호〉</p><p className="mt-1 text-muted-foreground">예금주 〈이름〉</p></div><Button type="button" variant="ghost" size="icon" onClick={copy} aria-label="계좌번호 복사"><Copy /></Button></div></AccordionContent></AccordionItem>)}</Accordion></section>;
+  return <section className="px-7 pb-24"><SectionTitle title="account" /><p className="-mt-4 mb-6 flex justify-center text-primary"><span role="img" aria-label="마음 전하실 곳" className="block h-6 aspect-[833/174] bg-current" style={{ maskImage: `url(${accountLabel.url})`, maskSize: "contain", maskRepeat: "no-repeat", maskPosition: "center" }} /></p><p className="mx-auto mb-8 max-w-xs break-keep text-center text-[14px] leading-8 text-foreground/85">참석이 어려우신 분들을 위해 비대면으로나마<br />마음을 전하실 수 있도록 안내드립니다.<br />보내주신 마음 소중히 간직하겠습니다.</p><Accordion type="single" collapsible>{["신랑측 계좌번호", "신부측 계좌번호"].map((title, i) => <AccordionItem key={title} value={`account-${i}`} className="border-0"><AccordionTrigger className="px-4">{title}</AccordionTrigger><AccordionContent className="px-4"><div className="flex items-center justify-between gap-6 py-4"><div className="text-xs"><p>〈은행명〉 〈계좌번호〉</p><p className="mt-1 text-muted-foreground">예금주 〈이름〉</p></div><Button type="button" variant="ghost" size="icon" onClick={copy} aria-label="계좌번호 복사"><Copy /></Button></div></AccordionContent></AccordionItem>)}</Accordion></section>;
 }
 
 function FinalMessage() {
@@ -267,7 +267,7 @@ function FinalMessage() {
           <img src={finalMessagePhoto.url} alt="나란히 앉아 손을 맞잡은 정강화와 김민희" className="h-full w-full object-cover object-top opacity-55" />
           <div className="absolute inset-0 bg-wash" />
         </div>
-        <div className="absolute inset-x-0 top-[31%] z-10 flex flex-col items-center gap-7">
+        <div className="absolute inset-x-0 top-[22%] z-10 flex flex-col items-center gap-24">
           <img src={groomMessage.url} alt="민희를 만난 건 제 삶의 가장 큰 행운입니다." className="w-[86%] -rotate-1 object-contain" />
           <img src={brideMessage.url} alt="강화와 함께 사랑도 행복도 매일매일 강화하겠습니다!" className="w-[84%] rotate-1 object-contain" />
         </div>
