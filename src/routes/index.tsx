@@ -16,6 +16,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
 import { cn } from "@/lib/utils";
+import { useInViewOnce } from "@/hooks/use-in-view";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { getRequestOrigin } from "@/lib/origin.functions";
 import ogImage from "@/assets/og-image.jpg.asset.json";
@@ -87,7 +88,8 @@ export const Route = createFileRoute("/")({
 });
 
 function SectionTitle({ title }: { title: string }) {
-  return <header className="mb-7 text-center"><div aria-hidden="true" className="mx-auto mb-8 flex w-40 items-center gap-3 text-primary/70"><span className="h-px flex-1 bg-primary/35" /><span className="text-[11px] leading-none">✤</span><span className="h-px flex-1 bg-primary/35" /></div><h2 className="font-typewriter text-2xl lowercase text-foreground">{title}</h2></header>;
+  const { ref, inView } = useInViewOnce<HTMLDivElement>();
+  return <header className="mb-7 text-center"><div ref={ref} aria-hidden="true" className={cn("section-rule mx-auto mb-8 flex w-40 items-center gap-3 text-primary/70", inView && "section-rule--in")}><span className="h-px flex-1 bg-primary/35" /><span className="text-[11px] leading-none">✤</span><span className="h-px flex-1 bg-primary/35" /></div><h2 className="font-typewriter text-2xl lowercase text-foreground">{title}</h2></header>;
 }
 
 function ImageSlot({ src, label, className = "aspect-[4/5]" }: { src: string; label: string; className?: string }) {
