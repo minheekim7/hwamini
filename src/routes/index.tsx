@@ -42,6 +42,7 @@ import brideGlyph2 from "@/assets/names/bride-2.png.asset.json";
 import directionsLabel from "@/assets/names/directions-label.png.asset.json";
 import venueNameLabel from "@/assets/names/venue-name-label.png.asset.json";
 import addressLabel from "@/assets/names/address-label.png.asset.json";
+import accountLabel from "@/assets/names/account-label.png.asset.json";
 import type { CarouselApi } from "@/components/ui/carousel";
 
 const WEDDING_DATE = new Date("2027-02-21T14:00:00+09:00");
@@ -223,7 +224,7 @@ function AlbumViewer({ start, onClose }: { start: number | null; onClose: () => 
   }, [api, start]);
   const total = IMAGE_SLOTS.gallery.length;
   return <Dialog open={start !== null} onOpenChange={v => { if (!v) onClose(); }}><DialogContent className="max-w-[440px] border-0 bg-transparent p-2 shadow-none [&>button]:z-20 [&>button]:rounded-none [&>button]:bg-background/75 [&>button]:text-primary"><DialogTitle className="sr-only">사진 크게 보기</DialogTitle>
-    {start !== null && <div className="relative px-2 py-4"><Carousel key={start} setApi={setApi} opts={{ startIndex: start, loop: false }}><CarouselContent>{IMAGE_SLOTS.gallery.map((src, i) => <CarouselItem key={src} className="grid place-items-center px-2"><figure className={cn("album-viewer-print relative w-[92%] bg-primary-foreground p-3 pb-9", i === current && "album-viewer-print--active")}>
+    {start !== null && <div className="relative px-2 py-4"><Carousel key={start} setApi={setApi} opts={{ startIndex: start, loop: false }}><CarouselContent>{IMAGE_SLOTS.gallery.map((src, i) => <CarouselItem key={src} className="grid place-items-center px-2 pt-5"><figure className={cn("album-viewer-print relative w-[92%] bg-primary-foreground p-3 pb-9", i === current && "album-viewer-print--active")}>
       <div className="relative overflow-hidden bg-secondary/25"><img src={src} alt={`앨범 사진 ${i + 1}`} draggable={false} className={cn("max-h-[72svh] w-full touch-pan-y select-none object-contain", i === current && "album-viewer-photo--active")} /></div>
       <figcaption aria-hidden={i !== current} className="absolute bottom-2 right-3 font-typewriter text-xs text-primary">{i + 1} / {total}</figcaption>
     </figure></CarouselItem>)}</CarouselContent></Carousel></div>}
@@ -240,7 +241,7 @@ function Album() {
 function Location() {
   return <section className="px-7 pb-24"><SectionTitle title="location" /><p className="-mt-4 mb-6 flex justify-center text-primary"><span role="img" aria-label="오시는 길" className="block h-6 aspect-[162/57] bg-current" style={{ maskImage: `url(${directionsLabel.url})`, maskSize: "contain", maskRepeat: "no-repeat", maskPosition: "center" }} /></p>
     {MAP_EMBED_URL ? <div className="aspect-[16/10] w-full overflow-hidden border border-primary/20"><iframe src={MAP_EMBED_URL} title="예식장 약도" loading="lazy" allowFullScreen className="h-full w-full touch-pan-x touch-pan-y" style={{ border: 0 }} /></div> : <VenueMap />}
-    <div className="mt-7 flex flex-col items-center text-center"><p role="img" aria-label="서면 헤리움웨딩홀" className="block h-[1.875rem] w-full bg-foreground" style={{ maskImage: `url(${venueNameLabel.url})`, maskSize: "contain", maskRepeat: "no-repeat", maskPosition: "center" }} /><p role="img" aria-label="부산 부산진구 중앙대로666번길 50" className="mt-3 block h-[1.375rem] w-full bg-foreground" style={{ maskImage: `url(${addressLabel.url})`, maskSize: "contain", maskRepeat: "no-repeat", maskPosition: "center" }} /><button type="button" className="plain mt-3 inline-flex items-center gap-1.5 text-xs text-primary" onClick={async () => { await navigator.clipboard.writeText("부산 부산진구 중앙대로666번길 50"); toast("주소를 복사했어요."); }}><Copy className="size-3.5" />주소 복사</button></div>
+    <div className="mt-7 flex flex-col items-center text-center"><p role="img" aria-label="서면 헤리움웨딩홀" className="block h-[1.625rem] w-full bg-foreground" style={{ maskImage: `url(${venueNameLabel.url})`, maskSize: "contain", maskRepeat: "no-repeat", maskPosition: "center" }} /><p role="img" aria-label="부산 부산진구 중앙대로666번길 50" className="mt-2.5 block h-[1.2rem] w-full bg-foreground" style={{ maskImage: `url(${addressLabel.url})`, maskSize: "contain", maskRepeat: "no-repeat", maskPosition: "center" }} /><button type="button" className="plain mt-3 inline-flex items-center gap-1.5 text-xs text-primary" onClick={async () => { await navigator.clipboard.writeText("부산 부산진구 중앙대로666번길 50"); toast("주소를 복사했어요."); }}><Copy className="size-3.5" />주소 복사</button></div>
     <div className="mt-5 grid grid-cols-3 gap-2 [&_button]:px-1 [&_button]:text-xs"><Button type="button" onClick={() => window.open(KAKAO_MAP_URL, "_blank", "noopener,noreferrer")}><MapPin />카카오 길찾기</Button><Button type="button" onClick={() => window.open(NAVER_MAP_URL, "_blank", "noopener,noreferrer")}><MapPin />네이버 길찾기</Button><Button type="button" onClick={() => window.open(TMAP_URL, "_blank", "noopener,noreferrer")}><MapPin />TMAP 길찾기</Button></div>
     <div className="mt-6 space-y-2 border-t border-border pt-5 text-xs leading-5">
       <div className="grid grid-cols-[4.5rem_1fr] gap-3"><span className="font-mono text-primary">PARKING</span><p>건물 내 지하주차장 이용 / 하객 2시간 가능</p></div>
@@ -255,7 +256,7 @@ function Notice() {
 
 function Account() {
   const copy = async () => { await navigator.clipboard.writeText("〈은행명〉 〈계좌번호〉"); toast("계좌번호를 복사했어요."); };
-  return <section className="px-7 pb-24"><SectionTitle title="account" /><Accordion type="single" collapsible>{["신랑측 계좌번호", "신부측 계좌번호"].map((title, i) => <AccordionItem key={title} value={`account-${i}`} className="border-0"><AccordionTrigger className="px-4">{title}</AccordionTrigger><AccordionContent className="px-4"><div className="flex items-center justify-between gap-6 py-4"><div className="text-xs"><p>〈은행명〉 〈계좌번호〉</p><p className="mt-1 text-muted-foreground">예금주 〈이름〉</p></div><Button type="button" variant="ghost" size="icon" onClick={copy} aria-label="계좌번호 복사"><Copy /></Button></div></AccordionContent></AccordionItem>)}</Accordion></section>;
+  return <section className="px-7 pb-24"><SectionTitle title="account" /><p className="-mt-4 mb-6 flex justify-center text-primary"><span role="img" aria-label="마음 전하실 곳" className="block h-6 aspect-[833/174] bg-current" style={{ maskImage: `url(${accountLabel.url})`, maskSize: "contain", maskRepeat: "no-repeat", maskPosition: "center" }} /></p><Accordion type="single" collapsible>{["신랑측 계좌번호", "신부측 계좌번호"].map((title, i) => <AccordionItem key={title} value={`account-${i}`} className="border-0"><AccordionTrigger className="px-4">{title}</AccordionTrigger><AccordionContent className="px-4"><div className="flex items-center justify-between gap-6 py-4"><div className="text-xs"><p>〈은행명〉 〈계좌번호〉</p><p className="mt-1 text-muted-foreground">예금주 〈이름〉</p></div><Button type="button" variant="ghost" size="icon" onClick={copy} aria-label="계좌번호 복사"><Copy /></Button></div></AccordionContent></AccordionItem>)}</Accordion></section>;
 }
 
 function FinalMessage() {
@@ -266,7 +267,7 @@ function FinalMessage() {
           <img src={finalMessagePhoto.url} alt="나란히 앉아 손을 맞잡은 정강화와 김민희" className="h-full w-full object-cover object-top opacity-55" />
           <div className="absolute inset-0 bg-wash" />
         </div>
-        <div className="absolute inset-x-0 top-[31%] z-10 flex flex-col items-center gap-3">
+        <div className="absolute inset-x-0 top-[31%] z-10 flex flex-col items-center gap-7">
           <img src={groomMessage.url} alt="민희를 만난 건 제 삶의 가장 큰 행운입니다." className="w-[86%] -rotate-1 object-contain" />
           <img src={brideMessage.url} alt="강화와 함께 사랑도 행복도 매일매일 강화하겠습니다!" className="w-[84%] rotate-1 object-contain" />
         </div>
